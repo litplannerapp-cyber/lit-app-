@@ -1,0 +1,35 @@
+name: Publish scheduled blog posts
+
+on:
+  schedule:
+    # Every day at 06:00 UTC (06:00 in Dublin/London in winter, 07:00 in summer)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Publish posts that are due
+        run: node scripts/publish-blog.mjs
+
+      - name: Commit and push
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "lit-blog-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A public/blog public/sitemap.xml blog-queue
+            git commit -m "Publish scheduled blog post"
+            git push
+          else
+            echo "Nothing to publish today."
+          fi
