@@ -273,7 +273,7 @@ export function VisionScreen({ boards, looseItems, boardOpen, setBoardOpen, show
 
       {filteredItems ? (
         <div style={{ columnCount: 2, columnGap: 12, marginTop: 20 }}>
-          {filteredItems.map((i) => <VisionTile key={i.id} item={i} subtitle={i.boardName} />)}
+          {filteredItems.map((i) => <VisionTile key={i.id} item={i} subtitle={i.boardName} onTagTap={(t) => setTagFilter(tagFilter === t ? null : t)} activeTag={tagFilter} />)}
         </div>
       ) : (
         <DndContext sensors={sensors} collisionDetection={pointerWithinOrClosestCenter}

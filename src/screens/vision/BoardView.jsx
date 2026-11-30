@@ -59,6 +59,9 @@ export function BoardView({ board, boards, onBack, showToast, onDeleteVisionItem
   const [editingItem, setEditingItem] = useState(null);
   const [editDraft, setEditDraft] = useState("");
   const [quick, setQuick] = useState("");
+  /* tag filter: tap a tag on any item (or in the bar) to see only the items
+     on this board that carry it; tap it again, or "All", to see everything */
+  const [tagFilter, setTagFilter] = useState(null);
   /* list mode: the quick-add input names a new list instead of adding a note */
   const [listMode, setListMode] = useState(false);
   const [newListId, setNewListId] = useState(null); // focus "Add item" on the list just created
@@ -121,6 +124,14 @@ export function BoardView({ board, boards, onBack, showToast, onDeleteVisionItem
     if (oldIndex !== -1 && newIndex !== -1) onReorderItems(board.id, oldIndex, newIndex);
   };
 
+  const tagCounts = {};
+  board.items.forEach((i) => (i.tags || []).forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+  const boardTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a] || a.localeCompare(b));
+  /* if the filtered tag disappears (its last item was untagged or deleted), show everything again */
+  const activeTag = tagFilter && tagCounts[tagFilter] ? tagFilter : null;
+  const toggleTag = (t) => setTagFilter((cur) => (cur === t ? null : t));
+  const shownItems = activeTag ? board.items.filter((i) => (i.tags || []).includes(activeTag)) : board.items;
+
   return (
     <div style={{ padding: isDesktop ? "0" : "84px 22px 0" }} className="rise">
       {pickerInput}
@@ -153,11 +164,29 @@ export function BoardView({ board, boards, onBack, showToast, onDeleteVisionItem
         </button>
       </div>
 
+      {boardTags.length > 0 && (
+        <div role="toolbar" aria-label="Filter this board by tag" style={{ display: "flex", gap: 6, overflowX: "auto", margin: isDesktop ? "-6px 0 16px" : "-6px -22px 16px", padding: isDesktop ? "2px 0 4px" : "2px 22px 4px", scrollbarWidth: "none", flexWrap: isDesktop ? "wrap" : "nowrap" }}>
+          <button onClick={() => setTagFilter(null)} aria-pressed={!activeTag}
+            style={{ flexShrink: 0, padding: "7px 13px", borderRadius: 100, fontSize: 12.5, fontWeight: 650, cursor: "pointer", background: !activeTag ? T.ink : T.card, color: !activeTag ? T.card : T.ink2, boxShadow: activeTag ? T.shadowSm : "none" }}>
+            All · {board.items.length}
+          </button>
+          {boardTags.map((t) => {
+            const on = activeTag === t;
+            return (
+              <button key={t} onClick={() => toggleTag(t)} aria-pressed={on}
+                style={{ flexShrink: 0, padding: "7px 13px", borderRadius: 100, fontSize: 12.5, fontWeight: 650, cursor: "pointer", background: on ? T.coralGrad : T.coralSoft, color: on ? "#fff" : T.coral, boxShadow: on ? "0 4px 12px -4px rgba(255,107,94,.55)" : "none", transition: "box-shadow .2s, color .2s" }}>
+                #{t} <span style={{ opacity: 0.75, fontWeight: 600 }}>{tagCounts[t]}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <DndContext sensors={sensors} collisionDetection={pointerWithinOrClosestCenter} onDragEnd={handleDragEnd}>
         <MoveOutZone />
-        <SortableContext items={board.items.map((i) => i.id)} strategy={rectSortingStrategy}>
+        <SortableContext items={shownItems.map((i) => i.id)} strategy={rectSortingStrategy}>
           <div style={{ columnCount: wide ? 4 : isDesktop ? 3 : 2, columnGap: isDesktop ? 16 : 12 }}>
-            {board.items.map((item) => (
+            {shownItems.map((item) => (
               <SortableVisionTile key={item.id} item={item} reducedMotion={reducedMotion}>
                 {({ setActivatorNodeRef, listeners, attributes, isDragging }) => (
                   <VisionTile item={item}
@@ -167,6 +196,8 @@ export function BoardView({ board, boards, onBack, showToast, onDeleteVisionItem
                     isCover={board.coverUrl === item.content}
                     onEdit={(item.type === "text" || item.type === "link") ? () => startEdit(item) : null}
                     onEditTags={(changes) => onEditItem(item.id, changes)}
+                    onTagTap={toggleTag}
+                    activeTag={activeTag}
                     onUpdateList={item.type === "list" ? (content) => onEditItem(item.id, { content }) : undefined}
                     autoFocusList={item.id === newListId}
                     onTap={() => item.type !== "link" && item.type !== "list" && setMoveItem(item)}

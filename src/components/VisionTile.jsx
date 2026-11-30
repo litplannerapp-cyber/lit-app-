@@ -4,16 +4,15 @@ import { Ic } from "../icons/Icons";
 import { LinkPreview } from "./LinkPreview";
 import { VisionList } from "./VisionList";
 
-export function VisionTile({ item, subtitle, onDelete, onPin, onEdit, onEditTags, onTap, isCover, boardColor, dragHandle, onMenu, onUpdateList, autoFocusList }) {
+/* onTagTap(tag): tapping a tag's name filters by it (BoardView / Vision);
+   activeTag: the tag currently filtered, shown filled */
+export function VisionTile({ item, subtitle, onDelete, onPin, onEdit, onEditTags, onTagTap, activeTag, onTap, isCover, boardColor, dragHandle, onMenu, onUpdateList, autoFocusList }) {
   const [confirm, setConfirm] = useState(false);
   const [addingTag, setAddingTag] = useState(false);
   const [tagDraft, setTagDraft] = useState("");
   const lastTap = useRef(0);
   const tapTimer = useRef(null);
   const canEdit = !!(onEdit && (item.type === "text" || item.type === "link"));
-  /* the board's own color, so tags read as "part of this board" — falls
-     back to mint for loose items not on any board yet */
-  const tagColor = boardColor || T.mint;
 
   /* a single tap on the quote/link still does whatever onTap does (e.g.
      opening the "move to another board" sheet) — but a SECOND tap within
@@ -75,28 +74,42 @@ export function VisionTile({ item, subtitle, onDelete, onPin, onEdit, onEditTags
           <LinkPreview url={item.content} />
         </div>
       )}
-      {subtitle && <div style={{ fontSize: 10.5, color: T.ink3, padding: "0 14px 10px" }}>{subtitle}</div>}
-      <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "0 14px 12px", flexWrap: "wrap" }} onClick={(e) => e.stopPropagation()}>
-        {(item.tags || []).map((t) => (
-          <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 10.5, color: tagColor, fontWeight: 600, background: `${tagColor}1a`, padding: "3px 7px 3px 9px", borderRadius: 100 }}>
-            #{t}
-            <button onClick={(e) => removeTag(e, t)} aria-label={`Remove tag ${t}`} style={{ display: "grid", placeItems: "center", cursor: "pointer", opacity: 0.6 }}>
-              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      {subtitle && <div style={{ fontSize: 10.5, color: T.ink3, padding: item.type === "image" ? "10px 14px 0" : "0 14px 4px" }}>{subtitle}</div>}
+      {((item.tags || []).length > 0 || onEditTags) && (
+        /* breathing room between the content and the tags: an image ends
+           flush, so it gets more space than text/link/list, which already
+           end with their own padding */
+        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: item.type === "image" && !subtitle ? "12px 12px 12px" : "8px 12px 12px", flexWrap: "wrap" }} onClick={(e) => e.stopPropagation()}>
+          {(item.tags || []).map((t) => {
+            const on = activeTag === t;
+            return (
+              <span key={t} style={{ display: "inline-flex", alignItems: "center", borderRadius: 100, background: on ? T.coralGrad : T.coralSoft, color: on ? "#fff" : T.coral, boxShadow: on ? "0 4px 12px -4px rgba(255,107,94,.55)" : "none", transition: "box-shadow .2s, color .2s" }}>
+                <button onClick={(e) => { e.stopPropagation(); onTagTap && onTagTap(t); }} disabled={!onTagTap}
+                  aria-pressed={onTagTap ? on : undefined} aria-label={onTagTap ? (on ? `Show all items (stop filtering by ${t})` : `Show only items tagged ${t}`) : `Tag ${t}`}
+                  style={{ fontSize: 11.5, fontWeight: 650, color: "inherit", padding: onEditTags ? "5px 4px 5px 10px" : "5px 10px", cursor: onTagTap ? "pointer" : "default", lineHeight: 1.2 }}>
+                  #{t}
+                </button>
+                {onEditTags && (
+                  <button onClick={(e) => removeTag(e, t)} aria-label={`Remove tag ${t}`} style={{ display: "grid", placeItems: "center", width: 22, height: 24, paddingRight: 4, cursor: "pointer", color: "inherit", opacity: 0.65 }}>
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                  </button>
+                )}
+              </span>
+            );
+          })}
+          {onEditTags && (addingTag ? (
+            <input autoFocus value={tagDraft} onChange={(e) => setTagDraft(e.target.value)} enterKeyHint="done"
+              onKeyDown={(e) => { if (e.key === "Enter") addTag(e); if (e.key === "Escape") setAddingTag(false); }}
+              onBlur={() => { if (!tagDraft.trim()) setAddingTag(false); }}
+              placeholder="tag" aria-label="New tag" style={{ width: 76, padding: "5px 10px", borderRadius: 100, border: "none", outline: "none", background: T.bg, fontSize: 11.5, color: T.ink }} />
+          ) : (
+            <button onClick={(e) => { e.stopPropagation(); setAddingTag(true); }} aria-label="Add tag"
+              style={{ fontSize: 11.5, color: T.ink3, fontWeight: 600, padding: "5px 10px", borderRadius: 100, background: T.bg, cursor: "pointer", lineHeight: 1.2 }}>
+              + #tag
             </button>
-          </span>
-        ))}
-        {onEditTags && (addingTag ? (
-          <input autoFocus value={tagDraft} onChange={(e) => setTagDraft(e.target.value)} enterKeyHint="done"
-            onKeyDown={(e) => { if (e.key === "Enter") addTag(e); if (e.key === "Escape") setAddingTag(false); }}
-            onBlur={() => { if (!tagDraft.trim()) setAddingTag(false); }}
-            placeholder="tag" style={{ width: 64, padding: "3px 8px", borderRadius: 100, border: "none", outline: "none", background: T.bg, fontSize: 10.5, color: T.ink }} />
-        ) : (
-          <button onClick={(e) => { e.stopPropagation(); setAddingTag(true); }} aria-label="Add tag"
-            style={{ fontSize: 10.5, color: T.ink3, fontWeight: 600, padding: "3px 8px", borderRadius: 100, background: T.bg, cursor: "pointer" }}>
-            + #tag
-          </button>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
       {(onDelete || onMenu) && (
         <div style={{ position: "absolute", top: 8, right: 8, display: "flex", gap: 5 }}>
           {onMenu && (
