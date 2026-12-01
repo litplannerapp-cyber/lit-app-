@@ -56,7 +56,7 @@ export function Dock({ tab, setTab, openInbox, unreadCount = 0 }) {
     </svg>);
 
   return (
-    <div style={{ position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 440, padding: "0 18px 20px", zIndex: 50 }}>
+    <div className="hide-on-kb" style={{ position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 440, padding: "0 18px 20px", zIndex: 50 }}>
       <div data-coach="dock" onPointerDown={onPointerDown} style={{ display: "flex", alignItems: "center", background: T.dockBg, backdropFilter: "blur(22px) saturate(1.5)", borderRadius: 26, boxShadow: T.shadow, border: `1px solid ${T.stroke}`, padding: "8px 10px", touchAction: "none" }}>
         {item("today", "Today", iconToday)}
         {item("vision", "Vision", iconVision)}
