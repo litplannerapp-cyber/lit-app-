@@ -25,6 +25,8 @@ export function GlobalStyle() {
       input, textarea { transition: box-shadow .18s ease; }
       input:focus, textarea:focus { box-shadow: 0 0 0 1.5px ${T.coral}66, 0 0 0 4px ${T.coralSoft}; }
       .tnum { font-variant-numeric: tabular-nums; }
+      /* floating bars step aside while the on-screen keyboard is up (see useKeyboardLayout) */
+      body.kb-open .hide-on-kb { display: none !important; }
       .pressable { transition: transform .16s cubic-bezier(.34,1.4,.5,1); cursor: pointer; }
       .pressable:active { transform: scale(.98); }
       button { font-family: inherit; border: none; background: none; padding: 0; color: inherit; }

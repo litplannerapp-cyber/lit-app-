@@ -20,6 +20,7 @@ import { CoachMarks } from "./onboarding/CoachMarks";
 import { useAuth } from "./hooks/useAuth";
 import { useNotifications } from "./hooks/useNotifications";
 import { useAppBadge } from "./hooks/useAppBadge";
+import { useKeyboardLayout } from "./hooks/useKeyboardLayout";
 import { Spinner } from "./components/Spinner";
 import { toDateKey, uid } from "./utils/date";
 import { toMonthKey } from "./utils/finance";
@@ -41,6 +42,7 @@ function LoadingScreen() {
 
 export default function LitApp() {
   const { user, loading: authLoading, sendOtp, verifyOtp, signOut, deleteAccount } = useAuth();
+  useKeyboardLayout();
 
   const todayKey = toDateKey();
   const [theme, setTheme] = useState(() => localStorage.getItem(THEME_KEY) || "light"); // "light" | "dark" | "system"

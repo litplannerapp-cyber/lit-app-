@@ -1,5 +1,11 @@
 {
   "appId": "app.litplanner.lit",
   "appName": "Lit: Calm Daily Planner",
-  "webDir": "dist-native"
+  "webDir": "dist-native",
+  "plugins": {
+    "Keyboard": {
+      "resize": "native",
+      "resizeOnFullScreen": true
+    }
+  }
 }
