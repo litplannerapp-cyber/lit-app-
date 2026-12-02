@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { T } from "../theme";
+import { splitPastedList } from "../utils/pasteList";
 
 /* List rows that behave like iPhone Reminders: Return makes the next row,
    Backspace on an empty row removes it, pasting several lines makes
@@ -34,7 +35,7 @@ export function ListItemsInput({ items, onChange, firstRef, onSubmit }) {
     }
   };
   const rowPaste = (i, e) => {
-    const lines = e.clipboardData.getData("text").split(/\r?\n/).map((l) => l.replace(/^\s*([-*•]|\d+[.)])\s*/, "").trim()).filter(Boolean);
+    const lines = splitPastedList(e.clipboardData.getData("text")).map((it) => it.text);
     if (lines.length < 2) return;
     e.preventDefault();
     onChange([...items.slice(0, i), ...(items[i] ? [items[i]] : []), ...lines, ...items.slice(i + 1)]);
