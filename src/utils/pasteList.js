@@ -10,7 +10,9 @@
      - a single line with bullets inline ("• Milk • Eggs • Bread")
    Returns [] when the paste is a single plain line, so normal pasting
    (a URL, one word) is left alone. */
-const BULLET = /^\s*(?:[-*•·▪◦–—]|\d{1,3}[.)]|[a-z][.)](?=\s))\s*/i;
+/* a number or letter marker needs a space after it, so "1.5L milk" or
+   "2.5kg potatoes" keep their quantity */
+const BULLET = /^\s*(?:[-*•·▪◦–—]|\d{1,3}[.)](?=\s)|[a-z][.)](?=\s))\s*/i;
 const BOX = /^\s*(?:\[( |x|X|✓|✔)?\]|☐|☑|✅|✓|✔)\s*/;
 
 export function cleanListLine(line) {
