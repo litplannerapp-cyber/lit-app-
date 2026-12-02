@@ -5,8 +5,10 @@
    this existed group too, and editing an item re-files it instantly.
 
    A list is only grouped when it looks like a shop: its name says so
-   ("Groceries", "Tesco", "Compras"…), or at least two items and half of
-   them are recognised. A packing list or a to-do list stays a flat list.
+   ("Groceries", "Tesco", "Compras"…), or at least three short items and
+   most of the list are recognised products. Lists named like a routine,
+   checklist, trip or to-do ("Morning routine", "Skincare", "Packing")
+   never group, and long sentence-like items are never matched.
 
    English (UK/IE) and Portuguese words are both understood; accents,
    quantities ("2x", "500g", "1L") and plurals are ignored. When several
@@ -123,6 +125,20 @@ export function categorizeItem(text) {
   return null;
 }
 
+/* titles that say "this is not a shop" — a routine, a checklist, a trip,
+   a to-do list. These never group, even when items mention water,
+   vitamins or soap (a skincare routine is not a grocery run). */
+const NOT_SHOP_HINTS = /\b(routine|skin ?care|beauty|morning|evening|night|bedtime|steps?|checklist|check list|packing|pack|trip|travel|holiday|to ?dos?|tasks?|habits?|workout|training|plan|ideas?|books?|movies?|films?|series|gifts?|wishlist|wish list|recipe|method|rotina|cuidados|skincare|manha|noite|treino|viagem|mala|tarefas?|passos|habitos|ideias|livros|filmes|presentes|receita)\b/;
+
+/* a grocery item is short: "Milk", "2x Apples", "Greek yogurt 500g".
+   A sentence ("Cleanser: gentle cleanser (or water rinse if dry)…") is a
+   step or a note, so it's never matched to a shop section. */
+const looksLikeProduct = (text) => {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 40 || /[:;()]/.test(raw)) return false;
+  return normalizeItemText(raw).split(" ").filter(Boolean).length <= 5;
+};
+
 export const isShoppingTitle = (title) => TITLE_HINTS.test(normalizeItemText(title).replace(/\s+/g, " ") || "")
   || TITLE_HINTS.test(String(title || "").toLowerCase());
 
@@ -133,11 +149,17 @@ export const isShoppingTitle = (title) => TITLE_HINTS.test(normalizeItemText(tit
 export function groupListItems(items, title) {
   const list = items || [];
   if (!list.length) return null;
-  const cats = list.map((it) => categorizeItem(it.text));
+  const shopTitle = isShoppingTitle(title);
+  const notShopTitle = NOT_SHOP_HINTS.test(normalizeItemText(title));
+  if (notShopTitle && !shopTitle) return null;
+  const cats = list.map((it) => (looksLikeProduct(it.text) ? categorizeItem(it.text) : null));
   const known = cats.filter(Boolean).length;
-  const looksLikeShop = isShoppingTitle(title)
+  /* with a shop title ("Groceries", "Tesco", "Compras") one recognised
+     item is enough; without one, the list has to really look like a shop:
+     at least 3 recognised products, and most of the list */
+  const looksLikeShop = shopTitle
     ? known >= 1
-    : known >= 2 && known / list.length >= 0.5;
+    : known >= 3 && known / list.length >= 0.6;
   if (!looksLikeShop) return null;
   return SECTIONS
     .map((s) => ({ ...s, entries: list.map((it, ix) => ({ it, ix })).filter(({ ix }) => (cats[ix] || "other") === s.key) }))

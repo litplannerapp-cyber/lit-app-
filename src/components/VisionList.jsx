@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { T } from "../theme";
 import { parseVisionList, visionListContent } from "../utils/visionList";
 import { ListSections } from "./ListSections";
+import { splitPastedList } from "../utils/pasteList";
 
 /* the body of a "list" vision item: title + progress, tickable rows, and
    an always-there "Add item" input (Enter keeps focus so several items can
@@ -22,6 +23,17 @@ export function VisionList({ content, onChange, autoFocusAdd, accent = T.coral, 
   const add = () => {
     const t = draft.trim(); if (!t) return;
     save({ ...list, items: [...list.items, { text: t, done: false }] });
+    setDraft("");
+  };
+  /* pasting a whole list into "Add item…" adds one item per line
+     (bullets, numbers and checkboxes are cleaned off; ticked ones stay
+     ticked). Whatever was already typed in the field becomes the first. */
+  const pasteItems = (e) => {
+    const pasted = splitPastedList(e.clipboardData.getData("text"));
+    if (pasted.length < 2) return;
+    e.preventDefault();
+    const typed = draft.trim() ? [{ text: draft.trim(), done: false }] : [];
+    save({ ...list, items: [...list.items, ...typed, ...pasted] });
     setDraft("");
   };
   const saveTitle = () => {
@@ -81,6 +93,7 @@ export function VisionList({ content, onChange, autoFocusAdd, accent = T.coral, 
         <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
           <input ref={addRef} value={draft} onChange={(e) => setDraft(e.target.value)} enterKeyHint="enter" placeholder="Add item…" aria-label={`Add item to ${list.title}`}
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }}
+            onPaste={pasteItems}
             style={{ flex: 1, minWidth: 0, padding: "8px 10px", borderRadius: 10, border: "none", outline: "none", background: T.bg, fontSize: 13.5, color: T.ink }} />
           {draft.trim() && (
             <button onPointerDown={(e) => { e.preventDefault(); add(); }} aria-label="Add item"

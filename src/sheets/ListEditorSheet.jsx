@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { T } from "../theme";
 import { Sheet } from "../components/Sheet";
+import { cleanListLine } from "../utils/pasteList";
 
 export function ListEditorSheet({ capture, onSave, onClose }) {
   const initialItems = (capture.items || []).map((i) => (typeof i === "string" ? { text: i, done: false } : i));
@@ -8,12 +9,14 @@ export function ListEditorSheet({ capture, onSave, onClose }) {
   const [itemsText, setItemsText] = useState(initialItems.map((i) => i.text).join("\n"));
 
   const save = () => {
-    const lines = itemsText.split("\n").map((l) => l.trim()).filter(Boolean);
+    /* a pasted list keeps working here too: bullets, numbers and
+       checkboxes are cleaned off each line ([x] / ✓ come in ticked) */
+    const lines = itemsText.split("\n").map(cleanListLine).filter((l) => l.text);
     /* keep each existing item's done-state where the text is unchanged;
-       new/edited lines start unchecked */
-    const items = lines.map((text) => {
+       new/edited lines start unchecked unless pasted ticked */
+    const items = lines.map(({ text, done }) => {
       const existing = initialItems.find((i) => i.text === text);
-      return { text, done: existing ? existing.done : false };
+      return { text, done: existing ? existing.done : done };
     });
     if (!title.trim() && !items.length) return;
     onSave({ title: title.trim(), items });
