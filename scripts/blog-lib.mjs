@@ -1,0 +1,232 @@
+// Shared generator library for the Lit marketing site + blog.
+// Used by scripts/publish-blog.mjs (daily auto-publish) and scripts/build-journal.mjs
+// (prebuild regeneration). Keeping this logic here — instead of duplicated inline in
+// each script, or hand-edited into the generated HTML files — is what keeps future
+// auto-published articles in the current layout: change the layout here, and the next
+// publish (or the next `npm run build`) regenerates every page from it.
+
+export const SITE = "https://litplanner.app";
+
+// Single source of truth for the top nav, shared by the landing page and every /blog
+// page. `active` is the link's own label ("Journal", "Pricing", ...) or null.
+export const NAV_LINKS = [
+  { label: "Product", href: "/#top" },
+  { label: "How it works", href: "/#evening" },
+  { label: "Journal", href: "/blog/" },
+  { label: "Pricing", href: "/#join" },
+];
+
+export function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/* The blog's own header: a plain, static <header> (no client router) so Journal,
+   Pricing etc. are real crawlable links either way. `active` marks the current page
+   (coral-deep + semibold) — on blog pages this is always "Journal". The hamburger
+   is CSS-only except for one tiny inline toggle script, shared by every blog page. */
+export function blogNavHtml(active) {
+  const links = NAV_LINKS.map(
+    (l) => `<a href="${l.href}"${l.label === active ? ' class="active" aria-current="page"' : ""}>${l.label}</a>`
+  ).join("\n        ");
+  return `  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/"><span class="brand-ring"></span>Lit</a>
+      <nav class="nav" id="nav-links">
+        ${links}
+        <a class="navlink-login" href="/app">Log in</a>
+        <a class="btn" href="/app">Start for free</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+  <script>
+    (function () {
+      var t = document.getElementById('nav-toggle'), n = document.getElementById('nav-links');
+      if (!t || !n) return;
+      t.addEventListener('click', function () {
+        var open = n.classList.toggle('open');
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>`;
+}
+
+export function blogFooterHtml() {
+  return `  <footer class="site-footer">
+    <div class="inner">
+      <div class="foot-brand">
+        <span class="logo"><span class="brand-ring"></span>Lit</span>
+        <span class="foot-tag">Light your mind.</span>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/blog/">Journal</a>
+        <a href="/#join">Pricing</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <p class="foot-copy">© 2026 Lit · Made in Dublin.</p>
+    </div>
+  </footer>`;
+}
+
+/* Replaces whatever <header class="site-header">...</header> block a page already
+   has with the current canonical one — so a page authored against an older nav
+   (e.g. an already-queued article) still gets today's nav the moment it's published,
+   without anyone having to hand-edit it. Same idea for the footer. */
+export function normalizePageChrome(html, active) {
+  let out = html.replace(/<header class="site-header">[\s\S]*?<\/header>(\s*<script>[\s\S]*?<\/script>)?/, blogNavHtml(active));
+  out = out.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, blogFooterHtml());
+  return out;
+}
+
+function categoryPillsHtml(categories, activeCount) {
+  const all = `<button type="button" class="cat-pill active" data-cat="all" aria-pressed="true">All <span>${activeCount}</span></button>`;
+  const rest = categories
+    .map((c) => `<button type="button" class="cat-pill" data-cat="${escapeHtml(c.tag.toLowerCase())}" aria-pressed="false">${escapeHtml(c.tag)} <span>${c.count}</span></button>`)
+    .join("\n        ");
+  return `${all}\n        ${rest}`;
+}
+
+function coverOrFallback(a, cls) {
+  if (a.has_cover) {
+    return `<img class="${cls}" src="/blog/${a.slug}/cover.jpg" alt="${escapeHtml(a.cover_alt || "")}" loading="lazy" width="1600" height="1200">`;
+  }
+  return `<div class="${cls} ${cls}-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>`;
+}
+
+function featuredHtml(a) {
+  return `    <a class="featured" href="/blog/${a.slug}/" data-cat="${escapeHtml(a.tag.toLowerCase())}">
+      <div class="featured-media">${coverOrFallback(a, "featured-img")}</div>
+      <div class="featured-body">
+        <span class="eyebrow">Latest · ${escapeHtml(a.tag)}</span>
+        <h2>${escapeHtml(a.title)}</h2>
+        <p>${escapeHtml(a.card_summary)}</p>
+        <span class="meta">${escapeHtml(a.date_human)} · ${a.read_time} min read</span>
+      </div>
+    </a>`;
+}
+
+function gridCardHtml(a) {
+  return `      <a class="post-card" href="/blog/${a.slug}/" data-cat="${escapeHtml(a.tag.toLowerCase())}">
+        ${coverOrFallback(a, "post-cover")}
+        <span class="tag">${escapeHtml(a.tag)}</span>
+        <h2>${escapeHtml(a.title)}</h2>
+        <span class="meta">${escapeHtml(a.date_human)}</span>
+      </a>`;
+}
+
+const CTA_BLOCK_HTML = `      <div class="grid-cta" data-cta-block>
+        <h2>Read it. <em>Then try it in Lit.</em></h2>
+        <p>Empty your head, pick three, close the ring. Free, in your browser.</p>
+        <a class="btn btn-grad" href="/app">Start for free <span aria-hidden="true">→</span></a>
+      </div>`;
+
+/* Rebuilds public/blog/index.html from the manifest: nav, hero, category filter
+   (built from whatever tags actually exist), the newest article as a featured
+   block, then the rest as a grid with a CTA inserted after the 6th card (or at
+   the end if there are fewer). Every article link is in the markup either way —
+   the filter script only toggles [hidden], it never removes anything from the DOM. */
+export function renderBlogIndex(articles) {
+  const [featured, ...rest] = articles;
+  const counts = new Map();
+  for (const a of articles) counts.set(a.tag, (counts.get(a.tag) || 0) + 1);
+  const categories = [...counts.entries()].map(([tag, count]) => ({ tag, count })).sort((x, y) => x.tag.localeCompare(y.tag));
+
+  const gridCards = rest.map(gridCardHtml);
+  const ctaIndex = Math.min(6, gridCards.length);
+  gridCards.splice(ctaIndex, 0, CTA_BLOCK_HTML);
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lit Journal — slow mornings, clear heads, lighter days</title>
+  <meta name="description" content="Simple ideas for a calmer, more organised life: brain dumps, Sunday resets, slow mornings and the three things that matter today.">
+  <link rel="canonical" href="${SITE}/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Lit Journal">
+  <meta property="og:description" content="Simple ideas for a calmer, more organised life.">
+  <meta property="og:url" content="${SITE}/blog/">
+  <meta property="og:site_name" content="Lit">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "The Lit Journal",
+    "url": "${SITE}/blog/",
+    "publisher": { "@type": "Organization", "name": "Lit", "url": "${SITE}/" }
+  }
+  </script>
+</head>
+<body>
+${blogNavHtml("Journal")}
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">The Lit Journal</div>
+      <h1>Light mind, <em>full life.</em></h1>
+      <p>Practical ideas for calmer days, a new one every week. No hustle, no productivity guilt.</p>
+    </section>
+
+    <section class="cat-filter" role="toolbar" aria-label="Filter by category">
+        ${categoryPillsHtml(categories, articles.length)}
+    </section>
+
+${featured ? featuredHtml(featured) : ""}
+
+    <section class="posts" aria-label="Articles">
+${gridCards.join("\n")}
+    </section>
+  </main>
+
+${blogFooterHtml()}
+
+  <script>
+    (function () {
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.cat-pill'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          pills.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+          p.classList.add('active'); p.setAttribute('aria-pressed', 'true');
+          var cat = p.getAttribute('data-cat');
+          cards.forEach(function (c) {
+            if (c.hasAttribute('data-cta-block')) return;
+            c.hidden = cat !== 'all' && c.getAttribute('data-cat') !== cat;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+`;
+}
+
+/* The homepage's "3 newest articles" grid — written straight into public/index.html
+   between the <!-- JOURNAL:START/END --> markers, so the links are in the served
+   HTML of "/" with no client-side fetch. Always the 3 most recent from the manifest. */
+export function renderHomepageJournalCards(articles) {
+  return articles
+    .slice(0, 3)
+    .map(
+      (a) => `        <a class="journal-card" href="/blog/${a.slug}/">
+          ${coverOrFallback(a, "journal-card-img")}
+          <span class="eyebrow">${escapeHtml(a.tag.toUpperCase())} · ${a.read_time} MIN</span>
+          <h3>${escapeHtml(a.title)}</h3>
+        </a>`
+    )
+    .join("\n");
+}

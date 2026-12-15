@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
   <script type="application/ld+json">
   {
@@ -30,103 +30,168 @@
   <header class="site-header">
     <div class="inner">
       <a class="brand" href="/"><span class="brand-ring"></span>Lit</a>
-      <nav class="nav">
-        <a class="hide-mobile" href="/">Home</a>
-        <a href="/blog/">Journal</a>
-        <a class="btn" href="/app">Open Lit</a>
+      <nav class="nav" id="nav-links">
+        <a href="/#top">Product</a>
+        <a href="/#evening">How it works</a>
+        <a href="/blog/" class="active" aria-current="page">Journal</a>
+        <a href="/#join">Pricing</a>
+        <a class="navlink-login" href="/app">Log in</a>
+        <a class="btn" href="/app">Start for free</a>
       </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
+  <script>
+    (function () {
+      var t = document.getElementById('nav-toggle'), n = document.getElementById('nav-links');
+      if (!t || !n) return;
+      t.addEventListener('click', function () {
+        var open = n.classList.toggle('open');
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
 
   <main>
     <section class="hero">
       <div class="eyebrow">The Lit Journal</div>
-      <h1>Light mind, full life.</h1>
-      <p>Small, practical ideas for emptying your head, planning less and living more. No hustle, no productivity guilt.</p>
+      <h1>Light mind, <em>full life.</em></h1>
+      <p>Practical ideas for calmer days, a new one every week. No hustle, no productivity guilt.</p>
     </section>
 
-    <section class="posts" aria-label="Articles">
-      <!-- NOVO ARTIGO: copie o bloco <a class="post-card"> abaixo, cole no topo da lista e troque link, tag, título, resumo e data. -->
-      <a class="post-card" href="/blog/digital-vision-board/">
-        <span class="tag">Goals</span>
+    <section class="cat-filter" role="toolbar" aria-label="Filter by category">
+        <button type="button" class="cat-pill active" data-cat="all" aria-pressed="true">All <span>12</span></button>
+        <button type="button" class="cat-pill" data-cat="christmas" aria-pressed="false">Christmas <span>1</span></button>
+        <button type="button" class="cat-pill" data-cat="evenings" aria-pressed="false">Evenings <span>1</span></button>
+        <button type="button" class="cat-pill" data-cat="focus" aria-pressed="false">Focus <span>2</span></button>
+        <button type="button" class="cat-pill" data-cat="goals" aria-pressed="false">Goals <span>2</span></button>
+        <button type="button" class="cat-pill" data-cat="mind" aria-pressed="false">Mind <span>1</span></button>
+        <button type="button" class="cat-pill" data-cat="mornings" aria-pressed="false">Mornings <span>1</span></button>
+        <button type="button" class="cat-pill" data-cat="organize" aria-pressed="false">Organize <span>1</span></button>
+        <button type="button" class="cat-pill" data-cat="planning" aria-pressed="false">Planning <span>1</span></button>
+        <button type="button" class="cat-pill" data-cat="slow living" aria-pressed="false">Slow living <span>1</span></button>
+        <button type="button" class="cat-pill" data-cat="sundays" aria-pressed="false">Sundays <span>1</span></button>
+    </section>
+
+    <a class="featured" href="/blog/digital-vision-board/" data-cat="goals">
+      <div class="featured-media"><div class="featured-img featured-img-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div></div>
+      <div class="featured-body">
+        <span class="eyebrow">Latest · Goals</span>
         <h2>How to Make a Digital Vision Board You'll Actually See</h2>
         <p>A vision board in your pocket, next to your plans. How to make a digital one you'll actually look at.</p>
         <span class="meta">15 December 2026 · 4 min read</span>
-      </a>
-      <a class="post-card" href="/blog/vision-board-2027/">
+      </div>
+    </a>
+
+    <section class="posts" aria-label="Articles">
+      <a class="post-card" href="/blog/vision-board-2027/" data-cat="goals">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Goals</span>
         <h2>Vision Board 2027: Ideas, Words and How to Make One</h2>
-        <p>Ideas for six areas of life, gentle words for the year, and how to make a vision board that actually leads somewhere.</p>
-        <span class="meta">14 December 2026 · 4 min read</span>
+        <span class="meta">14 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/stay-organized-holidays/">
+      <a class="post-card" href="/blog/stay-organized-holidays/" data-cat="christmas">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Christmas</span>
         <h2>How to Stay Organized During the Holidays</h2>
-        <p>One list, one calendar, one budget, and three things a day. Stay organized in December without losing the magic.</p>
-        <span class="meta">12 December 2026 · 4 min read</span>
+        <span class="meta">12 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/weekly-planning-routine/">
+      <a class="post-card" href="/blog/weekly-planning-routine/" data-cat="planning">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Planning</span>
         <h2>How to Plan Your Week in 4 Calm Steps</h2>
-        <p>Look back, empty your head, look ahead, choose. A 20-minute weekly plan that doesn't need a system.</p>
-        <span class="meta">11 December 2026 · 4 min read</span>
+        <span class="meta">11 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/romanticize-your-life/">
+      <a class="post-card" href="/blog/romanticize-your-life/" data-cat="slow living">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Slow living</span>
         <h2>How to Romanticize Your Life With Small Daily Rituals</h2>
-        <p>Not a new life, just a softer one. Small rituals that make ordinary days feel like your own.</p>
-        <span class="meta">10 December 2026 · 4 min read</span>
+        <span class="meta">10 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/to-do-list-overwhelm/">
+      <a class="post-card" href="/blog/to-do-list-overwhelm/" data-cat="focus">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Focus</span>
         <h2>Why Your To-Do List Never Ends (and How to Fix It)</h2>
-        <p>If your list only ever grows, the list is the problem, not you. Five fixes for to-do list overwhelm.</p>
-        <span class="meta">9 December 2026 · 4 min read</span>
+        <span class="meta">9 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/calm-morning-routine/">
+      <a class="post-card" href="/blog/calm-morning-routine/" data-cat="mornings">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Mornings</span>
         <h2>A Calm Morning Routine to Plan Your Day</h2>
-        <p>Start the day from your own list, not your phone. A calm 20-minute morning routine for real life.</p>
-        <span class="meta">8 December 2026 · 4 min read</span>
+        <span class="meta">8 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/sunday-reset-routine/">
+      <div class="grid-cta" data-cta-block>
+        <h2>Read it. <em>Then try it in Lit.</em></h2>
+        <p>Empty your head, pick three, close the ring. Free, in your browser.</p>
+        <a class="btn btn-grad" href="/app">Start for free <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="post-card" href="/blog/sunday-reset-routine/" data-cat="sundays">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Sundays</span>
         <h2>A Realistic Sunday Reset Routine (+ Checklist)</h2>
-        <p>Not a deep clean and not a productivity marathon. A one-hour Sunday reset that makes Monday feel lighter.</p>
-        <span class="meta">6 December 2026 · 4 min read</span>
+        <span class="meta">6 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/brain-dump/">
+      <a class="post-card" href="/blog/brain-dump/" data-cat="mind">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Mind</span>
         <h2>What Is a Brain Dump? How to Do One + 10 Prompts</h2>
-        <p>A simple habit for a lighter head: what a brain dump is, how to do one, and 10 prompts to get you started.</p>
-        <span class="meta">3 December 2026 · 4 min read</span>
+        <span class="meta">3 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/3-priority-rule/">
+      <a class="post-card" href="/blog/3-priority-rule/" data-cat="focus">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Focus</span>
         <h2>The 3-Priority Rule: How to Choose What Matters Each Day</h2>
-        <p>Long lists feel productive and leave you behind. Three priorities leave you finished. Here's how to choose them.</p>
-        <span class="meta">2 December 2026 · 4 min read</span>
+        <span class="meta">2 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/how-to-organize-your-life-brain-dump/">
+      <a class="post-card" href="/blog/how-to-organize-your-life-brain-dump/" data-cat="organize">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Organize</span>
         <h2>How to Organize Your Life With a Brain Dump and 3 Daily Priorities</h2>
-        <p>Empty your head, pick three things, let the rest wait. A calm daily method that actually sticks.</p>
-        <span class="meta">1 December 2026 · 4 min read</span>
+        <span class="meta">1 December 2026</span>
       </a>
-      <a class="post-card" href="/blog/brain-dump-before-bed/">
+      <a class="post-card" href="/blog/brain-dump-before-bed/" data-cat="evenings">
+        <div class="post-cover post-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
         <span class="tag">Evenings</span>
         <h2>How to do a brain dump before bed (and actually fall asleep)</h2>
-        <p>A five-minute routine to get every loose thought out of your head, so it stops waiting for you at 2am.</p>
-        <span class="meta">24 November 2026 · 5 min read</span>
+        <span class="meta">24 November 2026</span>
       </a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a href="/">Home</a>
-    <a href="/blog/">Journal</a>
-    <a href="/app">Open Lit</a>
-    <p style="margin-top:14px">© 2026 Lit · Light your mind.</p>
+    <div class="inner">
+      <div class="foot-brand">
+        <span class="logo"><span class="brand-ring"></span>Lit</span>
+        <span class="foot-tag">Light your mind.</span>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/blog/">Journal</a>
+        <a href="/#join">Pricing</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <p class="foot-copy">© 2026 Lit · Made in Dublin.</p>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.cat-pill'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          pills.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+          p.classList.add('active'); p.setAttribute('aria-pressed', 'true');
+          var cat = p.getAttribute('data-cat');
+          cards.forEach(function (c) {
+            if (c.hasAttribute('data-cta-block')) return;
+            c.hidden = cat !== 'all' && c.getAttribute('data-cat') !== cat;
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

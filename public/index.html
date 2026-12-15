@@ -34,7 +34,7 @@
 
 
 <style>
-:root{--coral:#ED7B65;--ink:#1F1A17;--cream:#F3EEE8;--card:#FDFAF6}
+:root{--coral:#ED7B65;--ink:#2E2A26;--ink-soft:#6F665D;--coral-deep:#A93C24;--cream:#F3EEE8;--card:#FDFAF5;--dusk:#1A1412;--cream-dusk:#FFF3EA;--coral-dusk:#FF9C8F;--grad:linear-gradient(135deg,#FFB35C 0%,#FF6B5E 55%,#F4508C 100%)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
@@ -47,11 +47,11 @@ section[id],header[id]{scroll-margin-top:96px}
 .lit{position:relative;min-height:100vh;overflow-x:hidden}
 .serif{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto;letter-spacing:-0.025em;font-weight:400}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A93C24}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-deep);margin-bottom:16px}
 .eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor;opacity:.6}
-.dusk .eyebrow{color:#FFB09E}
+.dusk .eyebrow{color:var(--coral-dusk)}
 .glass{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 60px -24px rgba(70,35,20,.22)}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
 .accent{color:#A93C24}
 /* Logo — matches the app: thin gradient ring + classic bold serif wordmark */
 .logo{display:inline-flex;align-items:center;gap:.66em;font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-0.005em;line-height:1;color:#22201E;text-decoration:none}
@@ -72,6 +72,10 @@ section[id],header[id]{scroll-margin-top:96px}
 .btn-coral:hover{color:var(--ink);transform:translateY(-2px);box-shadow:0 0 0 7px color-mix(in srgb,var(--coral) 22%,transparent),0 22px 60px -12px var(--coral)}
 .btn-ghost{background:rgba(255,255,255,.4);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(31,26,23,.16)}
 .btn-ghost:hover{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);transform:translateY(-2px)}
+/* the Lit gradient — reserved for the single primary CTA of a section/screen
+   (the hero and the closing CTA); every other button is ink or outline */
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(255,107,94,.4)}
+.btn-grad:hover{color:#fff;transform:translateY(-2px);box-shadow:0 0 0 7px color-mix(in srgb,var(--coral) 22%,transparent),0 16px 36px rgba(255,107,94,.45)}
 .btn-sm{min-height:44px;padding:0 20px;font-size:15px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none;animation:pulse 2.4s ease-out infinite}
 .link-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none;transition:gap .35s cubic-bezier(.2,.8,.2,1)}
@@ -420,19 +424,33 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
 .faq-a p{margin:0 0 24px;max-width:620px;padding-right:56px;font-size:17px;line-height:1.65;color:#4A423D}
 
 /* Section type */
-.h2{margin:20px 0 0;font-size:clamp(40px,4.6vw,66px);line-height:1.02}
+.h2{margin:0;font-size:clamp(36px,4.6vw,56px);font-weight:400;letter-spacing:-0.03em;line-height:1.02}
+.h2 em,h2 em{font-style:italic;font-weight:300;color:var(--coral-deep)}
+.dusk .h2 em,.dusk h2 em{color:var(--coral)}
 .lead{font-size:19px;line-height:1.6;color:#4A423D}
 .section{position:relative;padding:110px 0}
 
 /* Nav + sticky */
 .nav{position:sticky;top:14px;z-index:40;padding:0 16px}
-.nav-links{display:flex;gap:30px}
+.nav-links{display:flex;align-items:center;gap:26px}
 .nav-links a{font-size:15px;font-weight:500;color:#4A423D;text-decoration:none;transition:color .3s}
 .nav-links a:hover{color:var(--ink)}
+.nav-links a.active,.nav-links a[aria-current="page"]{color:#A93C24;font-weight:600}
+.nav-login{color:#4A423D}
+.nav-toggle{display:none;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+.nav-mobile{display:none;position:absolute;left:8px;right:8px;top:calc(100% + 8px);flex-direction:column;gap:4px;padding:10px;border-radius:24px;background:#FFFDFA;box-shadow:0 24px 60px -24px rgba(70,35,20,.3);border:1px solid rgba(31,26,23,.06)}
+.nav-mobile a{padding:12px 14px;border-radius:14px;font-size:15.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.nav-mobile a:hover{background:var(--cream)}
+.nav-mobile a.btn{color:#FFF8F3;justify-content:center;width:100%}
+.nav-mobile a.btn:hover{background:var(--ink)}
+.nav-mobile.open{display:flex}
 .sticky-bar{display:none}
-@media (max-width:860px){.nav-links{display:none}}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+}
 @media (max-width:768px){
-  .section{padding:80px 0}
+  .section{padding:64px 0}
   .sticky-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;padding:10px 10px 10px 18px;border-radius:24px;transform:translateY(160%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
   .sticky-bar.show{transform:none}
   .tile{width:124px;padding:12px}
@@ -679,6 +697,18 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
 /* ===== Promises strip ===== */
 .pr-section{position:relative;padding:20px 0 70px}
 .pr-grid{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+
+/* The Lit Journal (homepage) — 3 newest articles, regenerated at build time */
+.journal-grid{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:left}
+@media (max-width:860px){.journal-grid{grid-template-columns:1fr}}
+.journal-card{display:block;text-decoration:none;color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.journal-card:hover{color:var(--ink);transform:translateY(-4px)}
+.journal-card-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px;background:#E8D8C8}
+.journal-card-img-fallback{display:grid;place-items:center;background:#E8D8C8}
+.journal-card .eyebrow{display:block;margin:16px 0 8px;font-size:11px}
+.journal-card .eyebrow::before{display:none}
+.journal-card h3{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;letter-spacing:-0.01em}
+.journal-card:hover h3{color:var(--coral-deep)}
 .pr-card{padding:26px 26px 24px;border-radius:28px}
 .pr-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(237,123,101,.14);color:#A93C24}
 .pr-card h3{margin:16px 0 0;font-size:25px;font-weight:400;line-height:1.15}
@@ -711,16 +741,41 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
 
 <!-- NAV -->
 <div class="nav">
-  <nav class="glass in" aria-label="Main" style="max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px">
+  <nav class="glass in" aria-label="Main" style="max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px;position:relative">
     <a href="#top" class="logo" aria-label="Lit, home" style="font-size:26px"><svg viewBox="0 0 104 104" aria-hidden="true"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95" fill="none" stroke="url(#logoGrad)" stroke-width="5" stroke-linecap="round"></path></svg><span>Lit</span></a>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-links">
+      <a href="#top">Product</a>
       <a href="#evening">How it works</a>
-      <a href="#today-plan">Inside Lit</a>
-      <a href="#faq">Questions</a>
+      <a href="/blog/">Journal</a>
+      <a href="#join">Pricing</a>
+      <a href="/app" class="nav-login">Log in</a>
     </div>
-    <a class="btn btn-ink btn-sm" href="/app" data-cta><span class="dot"></span>Start for free</a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a class="btn btn-ink btn-sm" href="/app" data-cta><span class="dot"></span>Start for free</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-links-mobile">
+      <a href="#top">Product</a>
+      <a href="#evening">How it works</a>
+      <a href="/blog/">Journal</a>
+      <a href="#join">Pricing</a>
+      <a href="/app">Log in</a>
+      <a class="btn btn-ink" href="/app" data-cta style="justify-content:center;margin-top:6px">Start for free</a>
+    </div>
   </nav>
 </div>
+<script>
+  (function () {
+    var t = document.getElementById('nav-toggle'), m = document.getElementById('nav-links-mobile');
+    if (!t || !m) return;
+    t.addEventListener('click', function () {
+      var open = m.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
 
 <main>
 <!-- HERO -->
@@ -736,7 +791,7 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
       <p class="lead in d3" style="margin:18px 0 0;max-width:540px">Everything on your mind — tasks, plans, dreams, money — in one calm place. Then you pick three for today. Close your ring, and you're done. Really done.</p>
 
       <div class="in d4" style="margin-top:36px;max-width:540px">
-        <a class="btn btn-ink" href="/app" data-cta style="min-height:58px;padding:0 32px;font-size:17px"><span class="dot"></span>Start for free<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a class="btn btn-grad" href="/app" data-cta style="min-height:58px;padding:0 32px;font-size:17px"><span class="dot" style="background:#fff"></span>Start for free<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:18px 0 0 18px">
           <span style="font-size:14px;color:#6B625B">Free to start · Works in your browser · No download</span>
           <a class="link-cta" href="#evening" style="font-size:14px"><span class="u">See how it works</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
@@ -845,7 +900,7 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
   <div class="wrap">
     <div style="text-align:center;max-width:860px;margin:0 auto">
       <div class="eyebrow reveal">Sound familiar?</div>
-      <h2 id="rec-h" class="serif reveal" style="margin:20px auto 0;font-size:clamp(38px,4.8vw,68px);line-height:1.04">Your brain has too many tabs open.</h2>
+      <h2 id="rec-h" class="serif h2 reveal" style="margin:0 auto">Your brain has too many <em>tabs open.</em></h2>
       <p class="lead reveal" style="margin:24px auto 0;max-width:640px">Busy all day. Still behind at night. Not because you did too little — because it all lives in your head.</p>
     </div>
 
@@ -887,9 +942,10 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
 </section>
 
 <!-- PROMISES: the three things every other system got wrong -->
-<section id="promises" class="pr-section" aria-labelledby="pr-h">
+<section id="promises" class="pr-section" aria-labelledby="pr-h" style="background:var(--card)">
   <div class="wrap">
-    <h2 id="pr-h" class="eyebrow reveal" style="margin:0">Built for full heads, not perfect planners</h2>
+    <div class="eyebrow reveal">Why Lit, not another app</div>
+    <h2 id="pr-h" class="serif h2 reveal">Built for full heads, <em>not perfect planners.</em></h2>
     <ul class="pr-grid reveal">
       <li class="glass pr-card">
         <span class="pr-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -916,7 +972,7 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
     <div class="td-copy">
       <div class="eyebrow reveal">Today · Your calendar, with a finish line</div>
       <p class="serif reveal td-pain">Twenty-three things on the list. A calendar wall to wall. Behind before breakfast.</p>
-      <h2 id="td-h" class="serif h2 reveal">You can't do it all today. <em class="accent" style="font-weight:340">Do the three that matter.</em></h2>
+      <h2 id="td-h" class="serif h2 reveal">You can't do it all today. <em class="accent">Do the three that matter.</em></h2>
       <p class="lead reveal" style="margin:24px 0 0;max-width:520px">Today is your calendar, with one difference: every morning you choose three priorities. Finish them and your ring closes. The rest waits its turn, without the guilt.</p>
       <ol class="vz-points td-points reveal" id="td-points">
         <li data-p="1"><button type="button" data-go="1"><span class="vz-n">1</span><span class="td-pt"><b>Pick three.</b><span>Three priorities, one ring. Close it and that's a good day.</span></span></button></li>
@@ -974,12 +1030,12 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
 </section>
 
 <!-- VISION: BOARDS FOR THE BIGGER PLANS -->
-<section id="vision" class="section" aria-labelledby="vision-h">
+<section id="vision" class="section" aria-labelledby="vision-h" style="background:var(--card)">
   <div class="wrap" style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:64px">
     <div style="flex:1 1 440px;min-width:0">
       <div class="eyebrow reveal">Vision · For the bigger plans</div>
       <p class="serif reveal" style="margin:22px 0 0;font-size:19px;line-height:1.5;font-style:italic;color:#6B625B">Screenshots in your camera roll. Links in a chat with yourself. Fourteen tabs about one trip.</p>
-      <h2 id="vision-h" class="serif h2 reveal">Your plans deserve better than <em class="accent" style="font-weight:340">fourteen open tabs.</em></h2>
+      <h2 id="vision-h" class="serif h2 reveal">Your plans deserve better than <em class="accent">fourteen open tabs.</em></h2>
       <p class="lead reveal" style="margin:24px 0 0;max-width:520px">Make a board for anything you're working towards — a trip, a new home, a wedding, Christmas, the right pair of running shoes. Save the links, photos and notes. Add the list that gets it done.</p>
       <div class="vz-tabs reveal" role="tablist" aria-label="Board examples">
         <button type="button" class="vz-tab" role="tab" aria-selected="true" data-story="trip">Trip</button>
@@ -1006,7 +1062,7 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
     <div class="fn-copy">
       <div class="eyebrow reveal">Finance · An honest number about your month</div>
       <p class="serif reveal fn-pain">Payday feels great. Day twenty feels like a mystery.</p>
-      <h2 id="fn-h" class="serif h2 reveal">No spreadsheet. <em class="accent" style="font-weight:340">Just what's left to save.</em></h2>
+      <h2 id="fn-h" class="serif h2 reveal">No spreadsheet. <em class="accent">Just what's left to save.</em></h2>
       <p class="lead reveal" style="margin:24px 0 0;max-width:520px">Put in what comes in and what goes out. Lit shows what you can actually save this month — and ticks off each bill as you pay it. Two minutes, not a Sunday afternoon.</p>
       <ol class="vz-points td-points reveal" id="fn-points">
         <li data-p="1"><button type="button"><span class="vz-n">1</span><span class="td-pt"><b>Add your bills once.</b><span>Rent, phone, Netflix. They come back every month on their own.</span></span></button></li>
@@ -1078,7 +1134,7 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
     <div class="gl-copy">
       <div class="eyebrow reveal">Goals · Big things, broken into steps</div>
       <p class="serif reveal gl-pain">"This is the year I run a half marathon." Said in January. Forgotten by March.</p>
-      <h2 id="gl-h" class="serif h2 reveal">Big dreams feel far away. <em class="accent" style="font-weight:340">Small steps don't.</em></h2>
+      <h2 id="gl-h" class="serif h2 reveal">Big dreams feel far away. <em class="accent">Small steps don't.</em></h2>
       <p class="lead reveal gl-lead">Turn anything you want into steps you can tick. €200 a month for Lisbon. A few more kilometres each month for the race. Every tick moves the bar — and every finished goal becomes a star.</p>
       <ol class="vz-points td-points gl-points reveal" id="gl-points">
         <li data-p="1"><button type="button"><span class="vz-n">1</span><span class="td-pt"><b>Break it down.</b><span>A trip becomes five savings steps. A race becomes a little further each month.</span></span></button></li>
@@ -1123,12 +1179,43 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
   </div>
 </section>
 
+<!-- THE LIT JOURNAL — the 3 newest articles; regenerated by scripts/build-journal.mjs
+     from public/blog/articles.json on every publish and every `npm run build`.
+     Never hand-edit the cards between the markers below. -->
+<section id="journal" class="section" aria-labelledby="journal-h">
+  <div class="wrap" style="text-align:center">
+    <div class="eyebrow reveal" style="justify-content:center">The Lit Journal</div>
+    <h2 id="journal-h" class="serif h2 reveal">Light mind, <em>full life.</em></h2>
+    <p class="lead reveal" style="margin:20px auto 0;max-width:520px">Practical ideas for calmer days. No hustle, no productivity guilt.</p>
+    <div class="reveal" style="margin-top:22px"><a class="btn btn-ghost btn-sm" href="/blog/">Read the Journal <span class="arrow">→</span></a></div>
+    <div class="journal-grid reveal">
+<!-- JOURNAL:START -->
+        <a class="journal-card" href="/blog/digital-vision-board/">
+          <div class="journal-card-img journal-card-img-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
+          <span class="eyebrow">GOALS · 4 MIN</span>
+          <h3>How to Make a Digital Vision Board You'll Actually See</h3>
+        </a>
+        <a class="journal-card" href="/blog/vision-board-2027/">
+          <div class="journal-card-img journal-card-img-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
+          <span class="eyebrow">GOALS · 4 MIN</span>
+          <h3>Vision Board 2027: Ideas, Words and How to Make One</h3>
+        </a>
+        <a class="journal-card" href="/blog/stay-organized-holidays/">
+          <div class="journal-card-img journal-card-img-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>
+          <span class="eyebrow">CHRISTMAS · 4 MIN</span>
+          <h3>How to Stay Organized During the Holidays</h3>
+        </a>
+      <!-- JOURNAL:END -->
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
-<section id="faq" aria-labelledby="faq-h" style="position:relative;padding:110px 0 140px">
+<section id="faq" aria-labelledby="faq-h" style="position:relative;padding:110px 0 140px;background:var(--card)">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px">
     <div style="flex:1 1 300px;min-width:0">
       <div class="eyebrow reveal">Questions you might have</div>
-      <h2 id="faq-h" class="serif reveal" style="margin:20px 0 0;font-size:clamp(38px,4vw,56px);line-height:1.04">Fair questions. Honest answers.</h2>
+      <h2 id="faq-h" class="serif h2 reveal">Fair questions. <em>Honest answers.</em></h2>
     </div>
     <div class="reveal" style="flex:2 1 520px;min-width:0" id="faq-list">
       <div class="faq-item"><h3 style="margin:0"><button type="button" class="faq-q" aria-expanded="true" aria-controls="faq-a-0"><span>What is Lit?</span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3><div id="faq-a-0" class="faq-a open"><div><p>Lit isn’t just a calendar or a to-do list. It’s your daily space to plan, think, and feel in control. Tasks, calendar, quick capture, goals, and finances — together, without the clutter.</p></div></div></div>
@@ -1150,36 +1237,36 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
     <div class="reveal" style="width:150px;height:150px;margin:0 auto">
       <svg width="150" height="150" viewBox="0 0 104 104" aria-hidden="true" style="overflow:visible;filter:drop-shadow(0 0 14px rgba(237,123,101,.75))"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95" fill="none" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"></path></svg>
     </div>
-    <div class="eyebrow reveal" style="margin-top:34px">Your reset starts here</div>
-    <h2 id="final-h" class="serif reveal" style="margin:20px auto 0;max-width:900px;font-size:clamp(48px,6.4vw,96px);line-height:.98;font-weight:360">Empty your head. <em style="color:var(--coral);font-weight:320">Then rest.</em></h2>
-    <p class="reveal" style="margin:28px auto 0;max-width:560px;font-size:19px;line-height:1.6;color:#D8CDC5">You're not behind. You're carrying too much.</p>
+    <div class="eyebrow reveal" style="margin-top:34px;justify-content:center">Your reset starts here</div>
+    <h2 id="final-h" class="serif reveal" style="margin:0 auto;max-width:900px;font-size:clamp(44px,7.4vw,80px);font-weight:400;line-height:1.02;color:var(--cream-dusk)">Empty your head. <em style="color:var(--coral-dusk);font-weight:300;font-style:italic">Lit holds the rest.</em></h2>
+    <p class="reveal" style="margin:28px auto 0;max-width:560px;font-size:19px;line-height:1.6;color:#E9DDD3">Tonight, write it all down. Tomorrow, pick three.</p>
 
     <div class="reveal" style="max-width:540px;margin:40px auto 0;text-align:left">
-      <div style="text-align:center"><a class="btn btn-coral" href="/app" data-cta style="min-height:58px;padding:0 34px;font-size:17px">Start for free<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
-      <p style="margin:18px 0 0;text-align:center;font-size:14px;color:#B5AAA2">Free to start · Works in your browser · No download</p>
+      <div style="text-align:center"><a class="btn btn-grad" href="/app" data-cta style="min-height:58px;padding:0 34px;font-size:17px">Start for free<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+      <p style="margin:18px 0 0;text-align:center;font-size:14px;color:#C9B9AC">Free to start · Works in your browser · No download</p>
     </div>
   </div>
 
-  <div style="position:relative;margin-top:120px;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden;padding:22px 0" aria-hidden="true">
+  <div style="position:relative;margin-top:120px;border-top:1px solid rgba(255,243,234,.12);border-bottom:1px solid rgba(255,243,234,.12);overflow:hidden;padding:22px 0" aria-hidden="true">
     <div class="marquee serif" style="gap:48px;font-size:30px;font-style:italic;color:#8F837B;white-space:nowrap">
       <span>Empty your head.</span><span style="color:var(--coral)">·</span><span>Everything has a place.</span><span style="color:var(--coral)">·</span><span>Three for today.</span><span style="color:var(--coral)">·</span><span>A streak that waits for you.</span><span style="color:var(--coral)">·</span><span>Light your mind.</span><span style="color:var(--coral)">·</span>
       <span>Empty your head.</span><span style="color:var(--coral)">·</span><span>Everything has a place.</span><span style="color:var(--coral)">·</span><span>Three for today.</span><span style="color:var(--coral)">·</span><span>A streak that waits for you.</span><span style="color:var(--coral)">·</span><span>Light your mind.</span><span style="color:var(--coral)">·</span>
     </div>
   </div>
 
-  <footer class="wrap" style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:44px;padding-bottom:110px">
+  <footer class="wrap" style="position:relative;border-top:1px solid rgba(255,243,234,.12);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:44px;padding-bottom:70px">
     <div style="display:flex;align-items:center;gap:12px">
       <span class="logo" style="font-size:26px"><svg viewBox="0 0 104 104" aria-hidden="true"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95" fill="none" stroke="url(#logoGrad)" stroke-width="5" stroke-linecap="round"></path></svg><span>Lit</span></span>
-      <span class="serif" style="font-size:18px;font-style:italic;color:#D8CDC5">Light your mind.</span>
+      <span class="serif" style="font-size:18px;font-style:italic;color:#E9DDD3">Light your mind.</span>
     </div>
     <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px">
-      <a href="/blog/" style="color:#D8CDC5;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Journal</a>
-      <a href="/privacy" style="color:#D8CDC5;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Privacy</a>
-      <a href="/terms" style="color:#D8CDC5;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Terms</a>
-      <a href="mailto:hello@litplanner.app" style="color:#D8CDC5;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Support</a>
-      <a href="mailto:hello@litplanner.app" style="color:#D8CDC5;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Contact</a>
+      <a href="/blog/" style="color:#E9DDD3;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Journal</a>
+      <a href="/privacy" style="color:#E9DDD3;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Privacy</a>
+      <a href="/terms" style="color:#E9DDD3;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Terms</a>
+      <a href="mailto:hello@litplanner.app" style="color:#E9DDD3;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Support</a>
+      <a href="mailto:hello@litplanner.app" style="color:#E9DDD3;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Contact</a>
     </nav>
-    <div style="font-size:14px;color:#B5AAA2">Made in Dublin.</div>
+    <div style="font-size:14px;color:#C9B9AC">© 2026 Lit · Made in Dublin.</div>
   </footer>
 </section>
 
