@@ -24,6 +24,16 @@ export function escapeHtml(text) {
     .replace(/"/g, "&quot;");
 }
 
+// The real Lit mark — a three-arc gradient ring, identical to the one used on the
+// landing page and in the app (same path data and gradient stops as public/index.html's
+// #logoGrad). The blog previously approximated it with a flat CSS circle-with-a-gap;
+// this renders the actual logo instead, so it matches everywhere the brand appears.
+const LOGO_GRADIENT_DEFS = `<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><linearGradient id="logoGrad" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="85" y2="92"><stop offset="0" stop-color="#FFB35C"/><stop offset="0.55" stop-color="#FF6B5E"/><stop offset="1" stop-color="#F4508C"/></linearGradient></defs></svg>`;
+
+function logoRingHtml() {
+  return `<svg viewBox="0 0 104 104" aria-hidden="true"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95" fill="none" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+
 /* The blog's own header: a plain, static <header> (no client router) so Journal,
    Pricing etc. are real crawlable links either way. `active` marks the current page
    (coral-deep + semibold) — on blog pages this is always "Journal". The hamburger
@@ -32,9 +42,10 @@ export function blogNavHtml(active) {
   const links = NAV_LINKS.map(
     (l) => `<a href="${l.href}"${l.label === active ? ' class="active" aria-current="page"' : ""}>${l.label}</a>`
   ).join("\n        ");
-  return `  <header class="site-header">
+  return `  ${LOGO_GRADIENT_DEFS}
+  <header class="site-header">
     <div class="inner">
-      <a class="brand" href="/"><span class="brand-ring"></span>Lit</a>
+      <a class="brand" href="/">${logoRingHtml()}Lit</a>
       <nav class="nav" id="nav-links">
         ${links}
         <a class="navlink-login" href="/app">Log in</a>
@@ -61,7 +72,7 @@ export function blogFooterHtml() {
   return `  <footer class="site-footer">
     <div class="inner">
       <div class="foot-brand">
-        <span class="logo"><span class="brand-ring"></span>Lit</span>
+        <span class="logo">${logoRingHtml()}Lit</span>
         <span class="foot-tag">Light your mind.</span>
       </div>
       <nav class="foot-nav" aria-label="Footer">
@@ -80,7 +91,10 @@ export function blogFooterHtml() {
    (e.g. an already-queued article) still gets today's nav the moment it's published,
    without anyone having to hand-edit it. Same idea for the footer. */
 export function normalizePageChrome(html, active) {
-  let out = html.replace(/[ \t]*<header class="site-header">[\s\S]*?<\/header>(\s*<script>[\s\S]*?<\/script>)?\n?/, blogNavHtml(active) + "\n");
+  let out = html.replace(
+    /[ \t]*(<svg width="0" height="0"[\s\S]*?<\/svg>\s*)?<header class="site-header">[\s\S]*?<\/header>(\s*<script>[\s\S]*?<\/script>)?\n?/,
+    blogNavHtml(active) + "\n"
+  );
   out = out.replace(/[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>\n?/, blogFooterHtml() + "\n");
   return out;
 }
