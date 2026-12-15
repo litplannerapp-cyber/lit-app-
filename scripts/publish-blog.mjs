@@ -102,7 +102,7 @@ function main() {
       title: meta.title,
       card_summary: meta.card_summary,
       read_time: meta.read_time,
-      has_cover: hasCover,
+      cover_image: hasCover ? `/blog/${meta.slug}/cover.jpg` : null,
       cover_alt: meta.cover_alt || "",
     });
 
