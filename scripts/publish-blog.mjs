@@ -6,14 +6,20 @@
 // Optional: cover.jpg (cover image) and any other images used in the article.
 // If cover.jpg is missing, the cover blocks (<!--COVER:START--> ... <!--COVER:END-->) are removed.
 // Test a future date locally: PUBLISH_DATE=2026-12-01 node scripts/publish-blog.mjs
+//
+// The blog index, the homepage's "3 newest articles" section, and the nav/footer
+// chrome on every published article are all regenerated from public/blog/articles.json
+// (see scripts/build-journal.mjs) — never hand-edited here, so a future layout change
+// there reaches every auto-published article without further changes to this file.
 
 import fs from "node:fs";
 import path from "node:path";
+import { normalizePageChrome } from "./blog-lib.mjs";
+import { readManifest, writeManifest, regenerateAll } from "./build-journal.mjs";
 
 const ROOT = process.cwd();
 const QUEUE_DIR = path.join(ROOT, "blog-queue");
 const BLOG_DIR = path.join(ROOT, "public", "blog");
-const INDEX_FILE = path.join(BLOG_DIR, "index.html");
 const SITEMAP_FILE = path.join(ROOT, "public", "sitemap.xml");
 const SITE = "https://litplanner.app";
 
@@ -25,48 +31,6 @@ function todayInDublin() {
     month: "2-digit",
     day: "2-digit",
   }).format(new Date());
-}
-
-function escapeHtml(text) {
-  return String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function cardHtml(meta, hasCover) {
-  const cover = hasCover
-    ? [`        <img class="post-cover" src="/blog/${meta.slug}/cover.jpg" alt="${escapeHtml(meta.cover_alt || "")}" loading="lazy" width="1600" height="1067">`]
-    : [];
-  return [
-    `      <a class="post-card" href="/blog/${meta.slug}/">`,
-    ...cover,
-    `        <span class="tag">${escapeHtml(meta.tag)}</span>`,
-    `        <h2>${escapeHtml(meta.title)}</h2>`,
-    `        <p>${escapeHtml(meta.card_summary)}</p>`,
-    `        <span class="meta">${escapeHtml(meta.date_human)} · ${meta.read_time} min read</span>`,
-    `      </a>`,
-  ].join("\n");
-}
-
-function addCardToIndex(meta, hasCover) {
-  let index = fs.readFileSync(INDEX_FILE, "utf8");
-  if (index.includes(`href="/blog/${meta.slug}/"`)) return false;
-
-  const card = cardHtml(meta, hasCover);
-  const marker = /<!--\s*NOVO ARTIGO[\s\S]*?-->/;
-  const section = /<section class="posts"[^>]*>/;
-
-  if (marker.test(index)) {
-    index = index.replace(marker, (m) => `${m}\n${card}`);
-  } else if (section.test(index)) {
-    index = index.replace(section, (m) => `${m}\n${card}`);
-  } else {
-    throw new Error("Could not find where to insert the card in public/blog/index.html");
-  }
-  fs.writeFileSync(INDEX_FILE, index);
-  return true;
 }
 
 function addToSitemap(meta) {
@@ -98,6 +62,7 @@ function main() {
     .map((d) => d.name)
     .sort();
 
+  const manifest = readManifest();
   const published = [];
 
   for (const folder of folders) {
@@ -111,6 +76,7 @@ function main() {
 
     const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
     if (meta.date > today) continue;
+    if (manifest.some((a) => a.slug === meta.slug)) { fs.rmSync(dir, { recursive: true, force: true }); continue; }
 
     const target = path.join(BLOG_DIR, meta.slug);
     fs.mkdirSync(target, { recursive: true });
@@ -120,6 +86,7 @@ function main() {
     if (!hasCover) {
       page = page.replace(/[ \t]*<!--COVER:START-->[\s\S]*?<!--COVER:END-->\n?/g, "");
     }
+    page = normalizePageChrome(page, "Journal");
     fs.writeFileSync(path.join(target, "index.html"), page);
 
     for (const file of fs.readdirSync(dir)) {
@@ -127,12 +94,27 @@ function main() {
       fs.copyFileSync(path.join(dir, file), path.join(target, file));
     }
 
-    addCardToIndex(meta, hasCover);
+    manifest.unshift({
+      slug: meta.slug,
+      date: meta.date,
+      date_human: meta.date_human,
+      tag: meta.tag,
+      title: meta.title,
+      card_summary: meta.card_summary,
+      read_time: meta.read_time,
+      has_cover: hasCover,
+      cover_alt: meta.cover_alt || "",
+    });
+
     addToSitemap(meta);
     fs.rmSync(dir, { recursive: true, force: true });
 
     published.push(`${meta.date} /blog/${meta.slug}/`);
   }
+
+  manifest.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  writeManifest(manifest);
+  regenerateAll();
 
   if (published.length === 0) {
     console.log(`Nothing due on ${today}.`);
