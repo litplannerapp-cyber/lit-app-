@@ -80,8 +80,8 @@ export function blogFooterHtml() {
    (e.g. an already-queued article) still gets today's nav the moment it's published,
    without anyone having to hand-edit it. Same idea for the footer. */
 export function normalizePageChrome(html, active) {
-  let out = html.replace(/<header class="site-header">[\s\S]*?<\/header>(\s*<script>[\s\S]*?<\/script>)?/, blogNavHtml(active));
-  out = out.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, blogFooterHtml());
+  let out = html.replace(/[ \t]*<header class="site-header">[\s\S]*?<\/header>(\s*<script>[\s\S]*?<\/script>)?\n?/, blogNavHtml(active) + "\n");
+  out = out.replace(/[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>\n?/, blogFooterHtml() + "\n");
   return out;
 }
 
@@ -94,10 +94,33 @@ function categoryPillsHtml(categories, activeCount) {
 }
 
 function coverOrFallback(a, cls) {
-  if (a.has_cover) {
-    return `<img class="${cls}" src="/blog/${a.slug}/cover.jpg" alt="${escapeHtml(a.cover_alt || "")}" loading="lazy" width="1600" height="1200">`;
+  if (a.cover_image) {
+    return `<img class="${cls}" src="${a.cover_image}" alt="${escapeHtml(a.cover_alt || "")}" loading="lazy" width="1600" height="1200">`;
   }
   return `<div class="${cls} ${cls}-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>`;
+}
+
+/* The per-article <!--COVER:START-->...<!--COVER:END--> blocks (one og:image meta
+   tag in <head>, one <figure> at the top of the article body) are stripped by
+   scripts/publish-blog.mjs at publish time when a queued article has no cover.jpg.
+   normalizeArticleCover() lets a cover added later (updating articles.json, not the
+   page) reach an already-published article the same idempotent way the nav/footer
+   do: strip whatever COVER blocks are there, then re-add them from the manifest if
+   the article now has one. */
+function coverFigureBlock(a) {
+  return `      <!--COVER:START-->\n      <figure class="article-cover"><img src="${a.cover_image}" alt="${escapeHtml(a.cover_alt || "")}" width="1600" height="1067"></figure>\n      <!--COVER:END-->`;
+}
+
+function coverMetaLine(a) {
+  return `  <!--COVER:START--><meta property="og:image" content="${SITE}${a.cover_image}"><!--COVER:END-->`;
+}
+
+export function normalizeArticleCover(html, article) {
+  let out = html.replace(/[ \t]*<!--COVER:START-->[\s\S]*?<!--COVER:END-->\n?/g, "");
+  if (!article || !article.cover_image) return out;
+  out = out.replace(/(<meta name="twitter:card"[^>]*>\n)/, `$1${coverMetaLine(article)}\n`);
+  out = out.replace(/(<p class="meta">[^<]*<\/p>\n)\n?/, `$1${coverFigureBlock(article)}\n\n`);
+  return out;
 }
 
 function featuredHtml(a) {

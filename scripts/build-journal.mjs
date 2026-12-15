@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderBlogIndex, renderHomepageJournalCards, normalizePageChrome } from "./blog-lib.mjs";
+import { renderBlogIndex, renderHomepageJournalCards, normalizePageChrome, normalizeArticleCover } from "./blog-lib.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const MANIFEST_FILE = path.join(ROOT, "public", "blog", "articles.json");
@@ -40,7 +40,8 @@ function regenerateHomepageSection(articles) {
   fs.writeFileSync(HOME_FILE, home);
 }
 
-function normalizePublishedArticles(activeLabel) {
+function normalizePublishedArticles(activeLabel, articles) {
+  const bySlug = new Map(articles.map((a) => [a.slug, a]));
   const slugs = fs
     .readdirSync(BLOG_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -49,7 +50,8 @@ function normalizePublishedArticles(activeLabel) {
     const file = path.join(BLOG_DIR, slug, "index.html");
     if (!fs.existsSync(file)) continue;
     const before = fs.readFileSync(file, "utf8");
-    const after = normalizePageChrome(before, activeLabel);
+    let after = normalizePageChrome(before, activeLabel);
+    after = normalizeArticleCover(after, bySlug.get(slug));
     if (after !== before) fs.writeFileSync(file, after);
   }
 }
@@ -58,7 +60,7 @@ export function regenerateAll() {
   const articles = readManifest();
   regenerateBlogIndex(articles);
   regenerateHomepageSection(articles);
-  normalizePublishedArticles("Journal");
+  normalizePublishedArticles("Journal", articles);
   return articles;
 }
 
