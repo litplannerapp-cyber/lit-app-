@@ -331,6 +331,13 @@ img { max-width: 100%; }
   line-height: 1.45;
 }
 
+.article .table-wrap { overflow-x: auto; margin: 8px 0 28px; border-radius: 12px; }
+.article table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.article th, .article td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.article th { font-family: var(--display); font-weight: 500; color: var(--ink); background: var(--card); }
+.article td { color: var(--ink-soft); }
+.article td:first-child { color: var(--ink); font-weight: 500; }
+
 .cta-box {
   margin: 52px 0 24px;
   padding: 34px;

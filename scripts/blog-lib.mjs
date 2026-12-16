@@ -122,7 +122,7 @@ function coverOrFallback(a, cls) {
    do: strip whatever COVER blocks are there, then re-add them from the manifest if
    the article now has one. */
 function coverFigureBlock(a) {
-  return `      <!--COVER:START-->\n      <figure class="article-cover"><img src="${a.cover_image}" alt="${escapeHtml(a.cover_alt || "")}" width="1600" height="1067"></figure>\n      <!--COVER:END-->`;
+  return `      <!--COVER:START-->\n      <figure class="article-cover"><img src="${a.cover_image}" alt="${escapeHtml(a.cover_alt || "")}" width="1600" height="1067" loading="eager"></figure>\n      <!--COVER:END-->`;
 }
 
 function coverMetaLine(a) {
