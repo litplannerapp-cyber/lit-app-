@@ -1,14 +1,145 @@
 [
-  { "slug": "digital-vision-board", "date": "2026-12-15", "date_human": "15 December 2026", "tag": "Goals", "title": "How to Make a Digital Vision Board You'll Actually See", "card_summary": "A vision board in your pocket, next to your plans. How to make a digital one you'll actually look at.", "read_time": 4, "cover_image": "/blog/images/digital-vision-board.webp", "cover_alt": "Tablet showing a Lit Vision board of Cotswolds countryside photos and travel links" },
-  { "slug": "vision-board-2027", "date": "2026-12-14", "date_human": "14 December 2026", "tag": "Goals", "title": "Vision Board 2027: Ideas, Words and How to Make One", "card_summary": "Ideas for six areas of life, gentle words for the year, and how to make a vision board that actually leads somewhere.", "read_time": 4, "cover_image": "/blog/images/vision-board-2027.webp", "cover_alt": "Tablet showing a Lit Vision board for a countryside weekend, beside a warm lamp on a rainy evening" },
-  { "slug": "stay-organized-holidays", "date": "2026-12-12", "date_human": "12 December 2026", "tag": "Christmas", "title": "How to Stay Organized During the Holidays", "card_summary": "One list, one calendar, one budget, and three things a day. Stay organized in December without losing the magic.", "read_time": 4, "cover_image": "/blog/images/stay-organized-holidays.webp", "cover_alt": "Wrapping Christmas presents beside a handwritten list and a warm fire" },
-  { "slug": "weekly-planning-routine", "date": "2026-12-11", "date_human": "11 December 2026", "tag": "Planning", "title": "How to Plan Your Week in 4 Calm Steps", "card_summary": "Look back, empty your head, look ahead, choose. A 20-minute weekly plan that doesn't need a system.", "read_time": 4, "cover_image": "/blog/images/weekly-planning-routine.webp", "cover_alt": "Laptop showing the Lit weekly view at a Paris café table" },
-  { "slug": "romanticize-your-life", "date": "2026-12-10", "date_human": "10 December 2026", "tag": "Slow living", "title": "How to Romanticize Your Life With Small Daily Rituals", "card_summary": "Not a new life, just a softer one. Small rituals that make ordinary days feel like your own.", "read_time": 4, "cover_image": "/blog/images/romanticize-your-life.webp", "cover_alt": "A woman pausing by a flower stall on a rainy city street" },
-  { "slug": "to-do-list-overwhelm", "date": "2026-12-09", "date_human": "9 December 2026", "tag": "Focus", "title": "Why Your To-Do List Never Ends (and How to Fix It)", "card_summary": "If your list only ever grows, the list is the problem, not you. Five fixes for to-do list overwhelm.", "read_time": 4, "cover_image": "/blog/images/to-do-list-overwhelm.webp", "cover_alt": "Tablet showing Lit's Today view and momentum ring beside a morning coffee" },
-  { "slug": "calm-morning-routine", "date": "2026-12-08", "date_human": "8 December 2026", "tag": "Mornings", "title": "A Calm Morning Routine to Plan Your Day", "card_summary": "Start the day from your own list, not your phone. A calm 20-minute morning routine for real life.", "read_time": 4, "cover_image": "/blog/images/calm-morning-routine.webp", "cover_alt": "A calm kitchen counter with coffee, a croissant and fresh lemons in morning light" },
-  { "slug": "sunday-reset-routine", "date": "2026-12-06", "date_human": "6 December 2026", "tag": "Sundays", "title": "A Realistic Sunday Reset Routine (+ Checklist)", "card_summary": "Not a deep clean and not a productivity marathon. A one-hour Sunday reset that makes Monday feel lighter.", "read_time": 4, "cover_image": "/blog/images/sunday-reset-routine.webp", "cover_alt": "A woman arranging fresh flowers in her kitchen on a slow Sunday morning" },
-  { "slug": "brain-dump", "date": "2026-12-03", "date_human": "3 December 2026", "tag": "Mind", "title": "What Is a Brain Dump? How to Do One + 10 Prompts", "card_summary": "A simple habit for a lighter head: what a brain dump is, how to do one, and 10 prompts to get you started.", "read_time": 4, "cover_image": "/blog/images/brain-dump.webp", "cover_alt": "Hand holding a cappuccino beside a tablet showing Lit Vision boards" },
-  { "slug": "3-priority-rule", "date": "2026-12-02", "date_human": "2 December 2026", "tag": "Focus", "title": "The 3-Priority Rule: How to Choose What Matters Each Day", "card_summary": "Long lists feel productive and leave you behind. Three priorities leave you finished. Here's how to choose them.", "read_time": 4, "cover_image": "/blog/images/3-priority-rule.webp", "cover_alt": "Phone showing Lit's three daily priorities, held up at an open-air grocery stall" },
-  { "slug": "how-to-organize-your-life-brain-dump", "date": "2026-12-01", "date_human": "1 December 2026", "tag": "Organize", "title": "How to Organize Your Life With a Brain Dump and 3 Daily Priorities", "card_summary": "Empty your head, pick three things, let the rest wait. A calm daily method that actually sticks.", "read_time": 4, "cover_image": "/blog/images/how-to-organize-your-life-brain-dump.webp", "cover_alt": "Phone showing three daily priorities in Lit on a cosy sofa" },
-  { "slug": "brain-dump-before-bed", "date": "2026-11-24", "date_human": "24 November 2026", "tag": "Evenings", "title": "How to do a brain dump before bed (and actually fall asleep)", "card_summary": "A five-minute routine to get every loose thought out of your head, so it stops waiting for you at 2am.", "read_time": 5, "cover_image": "/blog/images/brain-dump-before-bed.webp", "cover_alt": "A cosy bedroom at night, lit by a warm bedside lamp" }
+  {
+    "slug": "one-place-life-organization",
+    "date": "2026-12-16",
+    "date_human": "16 December 2026",
+    "tag": "Organize",
+    "title": "How to Keep Your Whole Life in One Place (Without 8 Apps)",
+    "card_summary": "Notes here, tasks there, bills somewhere else. Why one place beats eight apps, and how to make the switch.",
+    "read_time": 4,
+    "cover_image": null,
+    "cover_alt": "A tidy desk with a single phone, a notebook and a coral mug in morning light."
+  },
+  {
+    "slug": "digital-vision-board",
+    "date": "2026-12-15",
+    "date_human": "15 December 2026",
+    "tag": "Goals",
+    "title": "How to Make a Digital Vision Board You'll Actually See",
+    "card_summary": "A vision board in your pocket, next to your plans. How to make a digital one you'll actually look at.",
+    "read_time": 4,
+    "cover_image": "/blog/images/digital-vision-board.webp",
+    "cover_alt": "Tablet showing a Lit Vision board of Cotswolds countryside photos and travel links"
+  },
+  {
+    "slug": "vision-board-2027",
+    "date": "2026-12-14",
+    "date_human": "14 December 2026",
+    "tag": "Goals",
+    "title": "Vision Board 2027: Ideas, Words and How to Make One",
+    "card_summary": "Ideas for six areas of life, gentle words for the year, and how to make a vision board that actually leads somewhere.",
+    "read_time": 4,
+    "cover_image": "/blog/images/vision-board-2027.webp",
+    "cover_alt": "Tablet showing a Lit Vision board for a countryside weekend, beside a warm lamp on a rainy evening"
+  },
+  {
+    "slug": "stay-organized-holidays",
+    "date": "2026-12-12",
+    "date_human": "12 December 2026",
+    "tag": "Christmas",
+    "title": "How to Stay Organized During the Holidays",
+    "card_summary": "One list, one calendar, one budget, and three things a day. Stay organized in December without losing the magic.",
+    "read_time": 4,
+    "cover_image": "/blog/images/stay-organized-holidays.webp",
+    "cover_alt": "Wrapping Christmas presents beside a handwritten list and a warm fire"
+  },
+  {
+    "slug": "weekly-planning-routine",
+    "date": "2026-12-11",
+    "date_human": "11 December 2026",
+    "tag": "Planning",
+    "title": "How to Plan Your Week in 4 Calm Steps",
+    "card_summary": "Look back, empty your head, look ahead, choose. A 20-minute weekly plan that doesn't need a system.",
+    "read_time": 4,
+    "cover_image": "/blog/images/weekly-planning-routine.webp",
+    "cover_alt": "Laptop showing the Lit weekly view at a Paris café table"
+  },
+  {
+    "slug": "romanticize-your-life",
+    "date": "2026-12-10",
+    "date_human": "10 December 2026",
+    "tag": "Slow living",
+    "title": "How to Romanticize Your Life With Small Daily Rituals",
+    "card_summary": "Not a new life, just a softer one. Small rituals that make ordinary days feel like your own.",
+    "read_time": 4,
+    "cover_image": "/blog/images/romanticize-your-life.webp",
+    "cover_alt": "A woman pausing by a flower stall on a rainy city street"
+  },
+  {
+    "slug": "to-do-list-overwhelm",
+    "date": "2026-12-09",
+    "date_human": "9 December 2026",
+    "tag": "Focus",
+    "title": "Why Your To-Do List Never Ends (and How to Fix It)",
+    "card_summary": "If your list only ever grows, the list is the problem, not you. Five fixes for to-do list overwhelm.",
+    "read_time": 4,
+    "cover_image": "/blog/images/to-do-list-overwhelm.webp",
+    "cover_alt": "Tablet showing Lit's Today view and momentum ring beside a morning coffee"
+  },
+  {
+    "slug": "calm-morning-routine",
+    "date": "2026-12-08",
+    "date_human": "8 December 2026",
+    "tag": "Mornings",
+    "title": "A Calm Morning Routine to Plan Your Day",
+    "card_summary": "Start the day from your own list, not your phone. A calm 20-minute morning routine for real life.",
+    "read_time": 4,
+    "cover_image": "/blog/images/calm-morning-routine.webp",
+    "cover_alt": "A calm kitchen counter with coffee, a croissant and fresh lemons in morning light"
+  },
+  {
+    "slug": "sunday-reset-routine",
+    "date": "2026-12-06",
+    "date_human": "6 December 2026",
+    "tag": "Sundays",
+    "title": "A Realistic Sunday Reset Routine (+ Checklist)",
+    "card_summary": "Not a deep clean and not a productivity marathon. A one-hour Sunday reset that makes Monday feel lighter.",
+    "read_time": 4,
+    "cover_image": "/blog/images/sunday-reset-routine.webp",
+    "cover_alt": "A woman arranging fresh flowers in her kitchen on a slow Sunday morning"
+  },
+  {
+    "slug": "brain-dump",
+    "date": "2026-12-03",
+    "date_human": "3 December 2026",
+    "tag": "Mind",
+    "title": "What Is a Brain Dump? How to Do One + 10 Prompts",
+    "card_summary": "A simple habit for a lighter head: what a brain dump is, how to do one, and 10 prompts to get you started.",
+    "read_time": 4,
+    "cover_image": "/blog/images/brain-dump.webp",
+    "cover_alt": "Hand holding a cappuccino beside a tablet showing Lit Vision boards"
+  },
+  {
+    "slug": "3-priority-rule",
+    "date": "2026-12-02",
+    "date_human": "2 December 2026",
+    "tag": "Focus",
+    "title": "The 3-Priority Rule: How to Choose What Matters Each Day",
+    "card_summary": "Long lists feel productive and leave you behind. Three priorities leave you finished. Here's how to choose them.",
+    "read_time": 4,
+    "cover_image": "/blog/images/3-priority-rule.webp",
+    "cover_alt": "Phone showing Lit's three daily priorities, held up at an open-air grocery stall"
+  },
+  {
+    "slug": "how-to-organize-your-life-brain-dump",
+    "date": "2026-12-01",
+    "date_human": "1 December 2026",
+    "tag": "Organize",
+    "title": "How to Organize Your Life With a Brain Dump and 3 Daily Priorities",
+    "card_summary": "Empty your head, pick three things, let the rest wait. A calm daily method that actually sticks.",
+    "read_time": 4,
+    "cover_image": "/blog/images/how-to-organize-your-life-brain-dump.webp",
+    "cover_alt": "Phone showing three daily priorities in Lit on a cosy sofa"
+  },
+  {
+    "slug": "brain-dump-before-bed",
+    "date": "2026-11-24",
+    "date_human": "24 November 2026",
+    "tag": "Evenings",
+    "title": "How to do a brain dump before bed (and actually fall asleep)",
+    "card_summary": "A five-minute routine to get every loose thought out of your head, so it stops waiting for you at 2am.",
+    "read_time": 5,
+    "cover_image": "/blog/images/brain-dump-before-bed.webp",
+    "cover_alt": "A cosy bedroom at night, lit by a warm bedside lamp"
+  }
 ]

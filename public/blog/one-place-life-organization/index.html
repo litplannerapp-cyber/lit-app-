@@ -12,7 +12,6 @@
   <meta property="og:url" content="https://litplanner.app/blog/one-place-life-organization/">
   <meta property="og:site_name" content="Lit">
   <meta name="twitter:card" content="summary_large_image">
-  <!--COVER:START--><meta property="og:image" content="https://litplanner.app/blog/one-place-life-organization/cover.jpg"><!--COVER:END-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,16 +31,33 @@
   </script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><linearGradient id="logoGrad" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="85" y2="92"><stop offset="0" stop-color="#FFB35C"/><stop offset="0.55" stop-color="#FF6B5E"/><stop offset="1" stop-color="#F4508C"/></linearGradient></defs></svg>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="/"><span class="brand-ring"></span>Lit</a>
-      <nav class="nav">
-        <a class="hide-mobile" href="/">Home</a>
-        <a href="/blog/">Journal</a>
-        <a class="btn" href="/app">Open Lit</a>
+      <a class="brand" href="/"><svg viewBox="0 0 104 104" aria-hidden="true"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95" fill="none" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"/></svg>Lit</a>
+      <nav class="nav" id="nav-links">
+        <a href="/#top">Product</a>
+        <a href="/#evening">How it works</a>
+        <a href="/blog/" class="active" aria-current="page">Journal</a>
+        <a href="/#join">Pricing</a>
+        <a class="navlink-login" href="/app">Log in</a>
+        <a class="btn" href="/app">Start for free</a>
       </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
+  <script>
+    (function () {
+      var t = document.getElementById('nav-toggle'), n = document.getElementById('nav-links');
+      if (!t || !n) return;
+      t.addEventListener('click', function () {
+        var open = n.classList.toggle('open');
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
 
   <main>
     <article class="article">
@@ -50,9 +66,6 @@
       <h1>How to Keep Your Whole Life in One Place (Without 8 Apps)</h1>
       <p class="lede">A notes app for ideas, a to-do app, a calendar, a board for inspiration, a spreadsheet for bills, a habit tracker, a goals journal. Each one makes sense. Together, they make your life feel scattered.</p>
       <p class="meta">16 December 2026 · 4 min read</p>
-      <!--COVER:START-->
-      <figure class="article-cover"><img src="/blog/one-place-life-organization/cover.jpg" alt="A tidy desk with a single phone, a notebook and a coral mug in morning light." width="1600" height="1067"></figure>
-      <!--COVER:END-->
 
       <h2>The hidden cost of too many apps</h2>
       <p>Every time you switch between apps, your attention has to switch too. The <a href="https://www.apa.org/topics/research/multitasking" target="_blank" rel="noopener">American Psychological Association</a> describes how moving between tasks carries a "switching cost": time and focus lost each time you change context, especially for complex tasks.</p>
@@ -102,10 +115,19 @@
   </main>
 
   <footer class="site-footer">
-    <a href="/">Home</a>
-    <a href="/blog/">Journal</a>
-    <a href="/app">Open Lit</a>
-    <p style="margin-top:14px">© 2026 Lit · Light your mind.</p>
+    <div class="inner">
+      <div class="foot-brand">
+        <span class="logo"><svg viewBox="0 0 104 104" aria-hidden="true"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95" fill="none" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"/></svg>Lit</span>
+        <span class="foot-tag">Light your mind.</span>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/blog/">Journal</a>
+        <a href="/#join">Pricing</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <p class="foot-copy">© 2026 Lit · Made in Dublin.</p>
+    </div>
   </footer>
 </body>
 </html>
