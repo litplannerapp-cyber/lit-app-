@@ -255,9 +255,8 @@ export function GoalsScreen({ goals, onToggleMilestone, onAddMilestone, onEditMi
           return ta - tb || a.ix - b.ix;
         }).map((x) => x.g)} />}
 
-      {/* wide desktop: goal cards side by side, two per row */}
-      <div style={wide ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", columnGap: 18, alignItems: "start", marginTop: 6 } : undefined}>
-      {goals.map((g) => {
+      {(() => {
+      const renderGoal = (g) => {
         const pct = goalPct(g);
         const done = isComplete(g);
         const nextIx = g.milestones.findIndex((m) => !m.done);
@@ -311,8 +310,29 @@ export function GoalsScreen({ goals, onToggleMilestone, onAddMilestone, onEditMi
             </div>
           </Card>
         );
-      })}
-      </div>
+      };
+
+      /* wide desktop: two independent columns (masonry), not grid rows —
+         in a grid every row is as tall as its tallest card, so a short goal
+         next to a long one left a big empty gap under it. Each goal goes
+         into whichever column is shorter so far (estimated from its
+         milestones and title length), keeping the columns balanced while
+         the order still reads left-to-right, top-to-bottom. */
+      if (!wide) return goals.map(renderGoal);
+      const cols = [[], []], heights = [0, 0];
+      goals.forEach((g) => {
+        const h = 150 + g.milestones.length * 46 + (g.title.length > 40 ? 30 : 0);
+        const c = heights[0] <= heights[1] ? 0 : 1;
+        cols[c].push(g); heights[c] += h;
+      });
+      return (
+        <div style={{ display: "flex", gap: 18, alignItems: "flex-start", marginTop: 6 }}>
+          {cols.map((col, i) => (
+            <div key={i} style={{ flex: 1, minWidth: 0 }}>{col.map(renderGoal)}</div>
+          ))}
+        </div>
+      );
+      })()}
 
       {goals.length === 0 && !adding && (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "36px 0 28px", opacity: 0.8 }}>
