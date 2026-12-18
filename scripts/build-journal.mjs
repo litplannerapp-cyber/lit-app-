@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderBlogIndex, renderHomepageJournalCards, normalizePageChrome, normalizeArticleCover } from "./blog-lib.mjs";
+import { generateOgImages } from "./og-image.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const MANIFEST_FILE = path.join(ROOT, "public", "blog", "articles.json");
@@ -56,15 +57,16 @@ function normalizePublishedArticles(activeLabel, articles) {
   }
 }
 
-export function regenerateAll() {
+export async function regenerateAll() {
   const articles = readManifest();
   regenerateBlogIndex(articles);
   regenerateHomepageSection(articles);
   normalizePublishedArticles("Journal", articles);
+  await generateOgImages(articles);
   return articles;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const articles = regenerateAll();
+  const articles = await regenerateAll();
   console.log(`Regenerated blog index + homepage Journal section from ${articles.length} articles in the manifest.`);
 }

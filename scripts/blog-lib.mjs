@@ -5,6 +5,13 @@
 // auto-published articles in the current layout: change the layout here, and the next
 // publish (or the next `npm run build`) regenerates every page from it.
 
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const PUBLIC_DIR = path.join(ROOT, "public");
+
 export const SITE = "https://litplanner.app";
 
 // Single source of truth for the top nav, shared by the landing page and every /blog
@@ -107,11 +114,97 @@ function categoryPillsHtml(categories, activeCount) {
   return `${all}\n        ${rest}`;
 }
 
+// Colour variants for the typographic (no-photo) cover, keyed by name. Edit the colours
+// here, or change which categories map to which variant in COVER_CATEGORY_VARIANT below —
+// everywhere a typographic cover is rendered (cards, homepage, article hero, OG images)
+// reads from these two objects, so a change here reaches every surface at once.
+export const COVER_COLOR_VARIANTS = {
+  dusk: { bg: "#1A1412", title: "#FFF3EA", accent: "#FF9C8F", circle: "rgba(255,107,94,0.16)" },
+  cream: { bg: "#F6F1EA", title: "#2E2A26", accent: "#A93C24", circle: "rgba(255,107,94,0.10)" },
+  coral: { bg: "#FCE4DA", title: "#2E2A26", accent: "#A93C24", circle: "rgba(255,179,92,0.22)" },
+};
+
+const COVER_CATEGORY_VARIANT = {
+  organising: "dusk",
+  mind: "dusk",
+  productivity: "dusk",
+  routines: "dusk",
+  money: "cream",
+  finance: "cream",
+  home: "cream",
+  seasonal: "coral",
+  christmas: "coral",
+  holidays: "coral",
+  "life events": "coral",
+};
+
+export function coverVariantForCategory(tag) {
+  if (!tag) return "dusk";
+  return COVER_CATEGORY_VARIANT[String(tag).trim().toLowerCase()] || "dusk";
+}
+
+// True only when the article has a cover_image path AND the file actually exists on
+// disk — a missing, empty, or dangling reference all fall back to the typographic cover.
+export function hasRealCover(article) {
+  if (!article || !article.cover_image) return false;
+  const rel = String(article.cover_image).trim().replace(/^\//, "");
+  if (!rel) return false;
+  try {
+    const stat = fs.statSync(path.join(PUBLIC_DIR, rel));
+    return stat.isFile() && stat.size > 0;
+  } catch {
+    return false;
+  }
+}
+
+// Splits a title at its first natural break — a colon, a comma, or " with "/" without " —
+// so the typographic cover can set the second half in italic. The colon/comma stay
+// attached to the first half; "with"/"without" stay attached to the second.
+export function splitCoverTitle(title) {
+  const text = String(title || "");
+  const candidates = [
+    { re: /:\s+/, attachToFirst: true },
+    { re: /,\s+/, attachToFirst: true },
+    { re: /\swith\s+/i, attachToFirst: false },
+    { re: /\swithout\s+/i, attachToFirst: false },
+  ];
+  let best = null;
+  for (const c of candidates) {
+    const m = c.re.exec(text);
+    if (m && (!best || m.index < best.m.index)) best = { c, m };
+  }
+  if (!best) return { main: text, rest: null };
+  const { c, m } = best;
+  if (c.attachToFirst) {
+    const splitAt = m.index + m[0].length;
+    return { main: text.slice(0, splitAt).trimEnd(), rest: text.slice(splitAt).trim() };
+  }
+  const splitAt = m.index;
+  return { main: text.slice(0, splitAt), rest: text.slice(splitAt).trim() };
+}
+
+// The typographic cover: pure HTML/CSS (two flat decorative circles, an eyebrow and the
+// title, split per splitCoverTitle), used wherever a photo cover would otherwise go —
+// cards, the homepage's latest-3, and the article hero. Always aria-hidden: everywhere
+// it appears, the real title is already present as text elsewhere on the page.
+export function typographicCoverHtml(article, cls) {
+  const variant = coverVariantForCategory(article.tag);
+  const { main, rest } = splitCoverTitle(article.title || "");
+  const titleHtml = rest ? `${escapeHtml(main)} <em>${escapeHtml(rest)}</em>` : escapeHtml(main);
+  const category = article.tag ? ` · ${escapeHtml(String(article.tag).toUpperCase())}` : "";
+  return `<div class="${cls} cover-type cover-type--${variant}" aria-hidden="true">
+        <span class="cover-type-circle cover-type-circle--lg"></span>
+        <span class="cover-type-circle cover-type-circle--sm"></span>
+        <span class="cover-type-eyebrow">LIT JOURNAL${category}</span>
+        <span class="cover-type-title">${titleHtml}</span>
+      </div>`;
+}
+
 function coverOrFallback(a, cls) {
-  if (a.cover_image) {
+  if (hasRealCover(a)) {
     return `<img class="${cls}" src="${a.cover_image}" alt="${escapeHtml(a.cover_alt || "")}" loading="lazy" width="1600" height="1200">`;
   }
-  return `<div class="${cls} ${cls}-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 104 104" fill="none" stroke="#C98F6B" stroke-width="6" stroke-linecap="round"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95"/></svg></div>`;
+  return typographicCoverHtml(a, cls);
 }
 
 /* The per-article <!--COVER:START-->...<!--COVER:END--> blocks (one og:image meta
@@ -129,11 +222,28 @@ function coverMetaLine(a) {
   return `  <!--COVER:START--><meta property="og:image" content="${SITE}${a.cover_image}"><!--COVER:END-->`;
 }
 
+// No real photo: the article hero gets the typographic cover instead (same treatment
+// as cards), and og:image/twitter:image point at the pre-rendered PNG a build-time
+// script (scripts/og-image.mjs) generates from that same design, so shared links still
+// get a real preview image instead of nothing.
+function typographicCoverFigureBlock(a) {
+  return `      <!--COVER:START-->\n      <figure class="article-cover">${typographicCoverHtml(a, "article-cover-type")}</figure>\n      <!--COVER:END-->`;
+}
+
+function ogImageMetaLine(a) {
+  return `  <!--COVER:START--><meta property="og:image" content="${SITE}/blog/${a.slug}/og.png"><!--COVER:END-->`;
+}
+
 export function normalizeArticleCover(html, article) {
   let out = html.replace(/[ \t]*<!--COVER:START-->[\s\S]*?<!--COVER:END-->\n?/g, "");
-  if (!article || !article.cover_image) return out;
-  out = out.replace(/(<meta name="twitter:card"[^>]*>\n)/, `$1${coverMetaLine(article)}\n`);
-  out = out.replace(/(<p class="meta">[^<]*<\/p>\n)\n?/, `$1${coverFigureBlock(article)}\n\n`);
+  if (!article) return out;
+  if (hasRealCover(article)) {
+    out = out.replace(/(<meta name="twitter:card"[^>]*>\n)/, `$1${coverMetaLine(article)}\n`);
+    out = out.replace(/(<p class="meta">[^<]*<\/p>\n)\n?/, `$1${coverFigureBlock(article)}\n\n`);
+  } else {
+    out = out.replace(/(<meta name="twitter:card"[^>]*>\n)/, `$1${ogImageMetaLine(article)}\n`);
+    out = out.replace(/(<p class="meta">[^<]*<\/p>\n)\n?/, `$1${typographicCoverFigureBlock(article)}\n\n`);
+  }
   return out;
 }
 

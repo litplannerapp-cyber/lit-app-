@@ -49,7 +49,7 @@ function addToSitemap(meta) {
   return true;
 }
 
-function main() {
+async function main() {
   if (!fs.existsSync(QUEUE_DIR)) {
     console.log("No blog-queue folder. Nothing to publish.");
     return;
@@ -114,7 +114,7 @@ function main() {
 
   manifest.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   writeManifest(manifest);
-  regenerateAll();
+  await regenerateAll();
 
   if (published.length === 0) {
     console.log(`Nothing due on ${today}.`);
@@ -123,4 +123,7 @@ function main() {
   }
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
