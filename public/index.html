@@ -704,10 +704,10 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
 .journal-card{display:block;text-decoration:none;color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .journal-card:hover{color:var(--ink);transform:translateY(-4px)}
 .journal-card-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:26px;background:#E8D8C8}
-.journal-card .eyebrow{display:block;margin:16px 0 8px;font-size:11px}
-.journal-card .eyebrow::before{display:none}
+.journal-card .lj-eyebrow{display:block;margin:16px 0 8px}
 .journal-card h3{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;letter-spacing:-0.01em}
 .journal-card:hover h3{color:var(--coral-deep)}
+.journal-card .lj-meta{margin-top:8px}
 
 /* Typographic cover (no-photo fallback) for Journal cards on the homepage */
 .cover-type{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:6%}
@@ -754,6 +754,7 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
   .scene.in .stab{animation:jitter 3.4s ease-in-out infinite!important;animation-delay:calc(var(--i) * -0.37s)!important}
 }
 </style>
+  <link rel="stylesheet" href="/blog/journal-sections.css">
 </head>
 <body>
 <div class="lit">
@@ -1212,18 +1213,21 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
 <!-- JOURNAL:START -->
         <a class="journal-card" href="/blog/how-to-set-goals-2027/">
           <img class="journal-card-img" src="/blog/how-to-set-goals-2027/cover.webp" alt="A tablet showing a 2027 vision board and three goals, next to a notebook and a cup of tea" loading="lazy" width="1600" height="1200">
-          <span class="eyebrow">GOALS · 12 MIN</span>
+          <div class="lj-eyebrow">Goals &amp; dreams</div>
           <h3>How to Set Goals for 2027: The Art of Becoming in 7 Steps</h3>
+          <div class="lj-meta">18 Dec 2026 · 12 min read</div>
         </a>
         <a class="journal-card" href="/blog/simple-bills-tracker/">
           <img class="journal-card-img" src="/blog/images/simple-bills-tracker.webp" alt="Phone showing Lit's Finance view with income, bonus and this month's bills, held at a café table beside a coffee and euro coins" loading="lazy" width="1600" height="1200">
-          <span class="eyebrow">MONEY · 4 MIN</span>
+          <div class="lj-eyebrow">Goals &amp; dreams</div>
           <h3>A Simple Way to Track Monthly Bills (Income + Bills Only)</h3>
+          <div class="lj-meta">17 Dec 2026 · 4 min read</div>
         </a>
         <a class="journal-card" href="/blog/one-place-life-organization/">
           <img class="journal-card-img" src="/blog/images/one-place-life-organization.webp" alt="Laptop showing Lit's Today view on a marble desk at dusk, with a coffee, candle and city skyline view" loading="lazy" width="1600" height="1200">
-          <span class="eyebrow">ORGANIZE · 4 MIN</span>
+          <div class="lj-eyebrow">Clear your mind</div>
           <h3>How to Keep Your Whole Life in One Place (Without 8 Apps)</h3>
+          <div class="lj-meta">16 Dec 2026 · 4 min read</div>
         </a>
       <!-- JOURNAL:END -->
     </div>

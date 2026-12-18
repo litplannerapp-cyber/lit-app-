@@ -8,11 +8,37 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  renderTopicNav,
+  renderEyebrow,
+  renderMeta,
+  renderSeasonal,
+  renderArticleSectionLink,
+  topicPageParts,
+  topicUrl,
+} from "./journal-sections.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIC_DIR = path.join(ROOT, "public");
 
 export const SITE = "https://litplanner.app";
+
+// Maps a manifest article (articles.json's own field names) to the post shape
+// journal-sections.mjs expects: { slug, url, title, category, date, readMinutes,
+// description, cover, coverAlt }.
+export function toPost(a) {
+  return {
+    slug: a.slug,
+    url: `/blog/${a.slug}/`,
+    title: a.title,
+    category: a.tag,
+    date: a.date,
+    readMinutes: a.read_time,
+    description: a.card_summary,
+    cover: a.cover_image,
+    coverAlt: a.cover_alt,
+  };
+}
 
 // Single source of truth for the top nav, shared by the landing page and every /blog
 // page. `active` is the link's own label ("Journal", "Pricing", ...) or null.
@@ -104,14 +130,6 @@ export function normalizePageChrome(html, active) {
   );
   out = out.replace(/[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>\n?/, blogFooterHtml() + "\n");
   return out;
-}
-
-function categoryPillsHtml(categories, activeCount) {
-  const all = `<button type="button" class="cat-pill active" data-cat="all" aria-pressed="true">All <span>${activeCount}</span></button>`;
-  const rest = categories
-    .map((c) => `<button type="button" class="cat-pill" data-cat="${escapeHtml(c.tag.toLowerCase())}" aria-pressed="false">${escapeHtml(c.tag)} <span>${c.count}</span></button>`)
-    .join("\n        ");
-  return `${all}\n        ${rest}`;
 }
 
 // Colour variants for the typographic (no-photo) cover, keyed by name. Edit the colours
@@ -247,24 +265,71 @@ export function normalizeArticleCover(html, article) {
   return out;
 }
 
-function featuredHtml(a) {
-  return `    <a class="featured" href="/blog/${a.slug}/" data-cat="${escapeHtml(a.tag.toLowerCase())}">
+// The category label above an article's h1 — was a plain "<div class="eyebrow">Tag</div>",
+// now a real link to the post's section (scripts/journal-sections.mjs's
+// renderArticleSectionLink). Matches either the old plain form or an
+// already-converted link, so it stays correct if sections.json's mapping changes later.
+export function normalizeArticleSectionLabel(html, article, config) {
+  if (!article) return html;
+  const post = toPost(article);
+  const replacement = `      ${renderArticleSectionLink(post, config)}`;
+  return html.replace(
+    /      (<div class="eyebrow">[^<]*<\/div>|<a class="lj-eyebrow lj-eyebrow-link"[^>]*>[^<]*<\/a>)/,
+    replacement
+  );
+}
+
+// The "Keep reading" related-links list at the end of an article: rebuilt from
+// whichever hrefs are already there (so it works whether they're still in the old
+// plain-title form or already upgraded), each resolved to its manifest article and
+// given the same eyebrow + meta line as every other card.
+export function normalizeRelatedLinks(html, articlesBySlug, config) {
+  return html.replace(/<ul class="related">([\s\S]*?)<\/ul>\s*/, (whole, inner) => {
+    const hrefs = [...inner.matchAll(/href="(\/blog\/[a-z0-9-]+\/)"/g)].map((m) => m[1]);
+    if (hrefs.length === 0) return whole;
+    const items = hrefs
+      .map((href) => {
+        const slug = href.replace(/^\/blog\//, "").replace(/\/$/, "");
+        const a = articlesBySlug.get(slug);
+        if (!a) return null;
+        const post = toPost(a);
+        return `        <li><a href="${href}">${renderEyebrow(post, config)}<span class="rel-title">${escapeHtml(a.title)}</span>${renderMeta(post)}</a></li>`;
+      })
+      .filter(Boolean);
+    if (items.length === 0) return whole;
+    return `<ul class="related">\n${items.join("\n")}\n      </ul>\n`;
+  });
+}
+
+// Links public/blog/journal-sections.css right after blog.css, once, idempotently.
+export function ensureJournalSectionsCss(html) {
+  if (html.includes("journal-sections.css")) return html;
+  return html.replace(
+    /(<link rel="stylesheet" href="\/blog\/blog\.css">\n)/,
+    `$1  <link rel="stylesheet" href="/blog/journal-sections.css">\n`
+  );
+}
+
+function featuredHtml(a, config) {
+  const post = toPost(a);
+  return `    <a class="featured" href="/blog/${a.slug}/">
       <div class="featured-media">${coverOrFallback(a, "featured-img")}</div>
       <div class="featured-body">
-        <span class="eyebrow">Latest · ${escapeHtml(a.tag)}</span>
+        ${renderEyebrow(post, config, { latest: true })}
         <h2>${escapeHtml(a.title)}</h2>
         <p>${escapeHtml(a.card_summary)}</p>
-        <span class="meta">${escapeHtml(a.date_human)} · ${a.read_time} min read</span>
+        ${renderMeta(post)}
       </div>
     </a>`;
 }
 
-function gridCardHtml(a) {
-  return `      <a class="post-card" href="/blog/${a.slug}/" data-cat="${escapeHtml(a.tag.toLowerCase())}">
+function gridCardHtml(a, config) {
+  const post = toPost(a);
+  return `      <a class="post-card" href="/blog/${a.slug}/">
         ${coverOrFallback(a, "post-cover")}
-        <span class="tag">${escapeHtml(a.tag)}</span>
+        ${renderEyebrow(post, config)}
         <h2>${escapeHtml(a.title)}</h2>
-        <span class="meta">${escapeHtml(a.date_human)}</span>
+        ${renderMeta(post)}
       </a>`;
 }
 
@@ -274,18 +339,16 @@ const CTA_BLOCK_HTML = `      <div class="grid-cta" data-cta-block>
         <a class="btn btn-grad" href="/app">Start for free <span aria-hidden="true">→</span></a>
       </div>`;
 
-/* Rebuilds public/blog/index.html from the manifest: nav, hero, category filter
-   (built from whatever tags actually exist), the newest article as a featured
-   block, then the rest as a grid with a CTA inserted after the 6th card (or at
-   the end if there are fewer). Every article link is in the markup either way —
-   the filter script only toggles [hidden], it never removes anything from the DOM. */
-export function renderBlogIndex(articles) {
+/* Rebuilds public/blog/index.html from the manifest: nav, hero, the topic tab bar
+   (All stories + the 4 editorial sections, see blog/sections.json), the newest
+   article as a featured block, the seasonal collection (if switched on and any post
+   matches it), then the rest as a grid with a CTA inserted after the 6th card (or at
+   the end if there are fewer). */
+export function renderBlogIndex(articles, config) {
   const [featured, ...rest] = articles;
-  const counts = new Map();
-  for (const a of articles) counts.set(a.tag, (counts.get(a.tag) || 0) + 1);
-  const categories = [...counts.entries()].map(([tag, count]) => ({ tag, count })).sort((x, y) => x.tag.localeCompare(y.tag));
+  const posts = articles.map(toPost);
 
-  const gridCards = rest.map(gridCardHtml);
+  const gridCards = rest.map((a) => gridCardHtml(a, config));
   const ctaIndex = Math.min(6, gridCards.length);
   gridCards.splice(ctaIndex, 0, CTA_BLOCK_HTML);
 
@@ -307,6 +370,7 @@ export function renderBlogIndex(articles) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="stylesheet" href="/blog/journal-sections.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -327,11 +391,11 @@ ${blogNavHtml("Journal")}
       <p>Practical ideas for calmer days, a new one every week. No hustle, no productivity guilt.</p>
     </section>
 
-    <section class="cat-filter" role="toolbar" aria-label="Filter by category">
-        ${categoryPillsHtml(categories, articles.length)}
-    </section>
+    ${renderTopicNav(config, "all")}
 
-${featured ? featuredHtml(featured) : ""}
+${featured ? featuredHtml(featured, config) : ""}
+
+${renderSeasonal(posts, config)}
 
     <section class="posts" aria-label="Articles">
 ${gridCards.join("\n")}
@@ -339,24 +403,60 @@ ${gridCards.join("\n")}
   </main>
 
 ${blogFooterHtml()}
+</body>
+</html>
+`;
+}
 
-  <script>
-    (function () {
-      var pills = Array.prototype.slice.call(document.querySelectorAll('.cat-pill'));
-      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
-      pills.forEach(function (p) {
-        p.addEventListener('click', function () {
-          pills.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
-          p.classList.add('active'); p.setAttribute('aria-pressed', 'true');
-          var cat = p.getAttribute('data-cat');
-          cards.forEach(function (c) {
-            if (c.hasAttribute('data-cta-block')) return;
-            c.hidden = cat !== 'all' && c.getAttribute('data-cat') !== cat;
-          });
-        });
-      });
-    })();
+/* One of the 4 fixed topic pages (public/blog/topic/<slug>/index.html): same
+   layout/header/footer as the Journal index, but the hero and <head> come from
+   topicPageParts(section) and the tab bar is active on this section — no featured
+   block, no seasonal block, just that section's posts newest-first, with the same
+   CTA inserted after the 6th card. */
+export function renderTopicPage(section, sectionArticles, config) {
+  const { head, hero } = topicPageParts(section, SITE);
+  const gridCards = sectionArticles.map((a) => gridCardHtml(a, config));
+  const ctaIndex = Math.min(6, gridCards.length);
+  gridCards.splice(ctaIndex, 0, CTA_BLOCK_HTML);
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  ${head}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lit">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="stylesheet" href="/blog/journal-sections.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "${section.name} — The Lit Journal",
+    "url": "${SITE}${topicUrl(section.slug)}",
+    "isPartOf": { "@type": "Blog", "name": "The Lit Journal", "url": "${SITE}/blog/" }
+  }
   </script>
+</head>
+<body>
+${blogNavHtml("Journal")}
+
+  <main>
+    ${hero}
+
+    ${renderTopicNav(config, section.slug)}
+
+    <section class="posts" aria-label="Articles">
+${gridCards.join("\n")}
+    </section>
+  </main>
+
+${blogFooterHtml()}
 </body>
 </html>
 `;
@@ -365,15 +465,17 @@ ${blogFooterHtml()}
 /* The homepage's "3 newest articles" grid — written straight into public/index.html
    between the <!-- JOURNAL:START/END --> markers, so the links are in the served
    HTML of "/" with no client-side fetch. Always the 3 most recent from the manifest. */
-export function renderHomepageJournalCards(articles) {
+export function renderHomepageJournalCards(articles, config) {
   return articles
     .slice(0, 3)
-    .map(
-      (a) => `        <a class="journal-card" href="/blog/${a.slug}/">
+    .map((a) => {
+      const post = toPost(a);
+      return `        <a class="journal-card" href="/blog/${a.slug}/">
           ${coverOrFallback(a, "journal-card-img")}
-          <span class="eyebrow">${escapeHtml(a.tag.toUpperCase())} · ${a.read_time} MIN</span>
+          ${renderEyebrow(post, config)}
           <h3>${escapeHtml(a.title)}</h3>
-        </a>`
-    )
+          ${renderMeta(post)}
+        </a>`;
+    })
     .join("\n");
 }
