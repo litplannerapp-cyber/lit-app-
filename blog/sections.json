@@ -1,0 +1,36 @@
+{
+  "defaultSection": "plan-your-days",
+  "sections": [
+    {
+      "slug": "clear-your-mind",
+      "name": "Clear your mind",
+      "description": "Get it out of your head and breathe again.",
+      "categories": ["Mind", "Evenings", "Organize", "Organise"]
+    },
+    {
+      "slug": "plan-your-days",
+      "name": "Plan your days",
+      "description": "Three things a day, planned calmly.",
+      "categories": ["Focus", "Planning", "Mornings", "Christmas"]
+    },
+    {
+      "slug": "slow-living",
+      "name": "Slow living",
+      "description": "Small rituals for a softer week.",
+      "categories": ["Slow living", "Sundays"]
+    },
+    {
+      "slug": "goals-and-dreams",
+      "name": "Goals & dreams",
+      "description": "Big dreams, broken into steps.",
+      "categories": ["Goals", "Money"]
+    }
+  ],
+  "seasonal": {
+    "show": true,
+    "category": "Christmas",
+    "eyebrow": "The Christmas edit",
+    "headline": "A calm <em>December.</em>",
+    "line": "Short reads for the busiest month of the year."
+  }
+}

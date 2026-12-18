@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="stylesheet" href="/blog/journal-sections.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,126 +63,134 @@
       <p>Practical ideas for calmer days, a new one every week. No hustle, no productivity guilt.</p>
     </section>
 
-    <section class="cat-filter" role="toolbar" aria-label="Filter by category">
-        <button type="button" class="cat-pill active" data-cat="all" aria-pressed="true">All <span>16</span></button>
-        <button type="button" class="cat-pill" data-cat="christmas" aria-pressed="false">Christmas <span>2</span></button>
-        <button type="button" class="cat-pill" data-cat="evenings" aria-pressed="false">Evenings <span>1</span></button>
-        <button type="button" class="cat-pill" data-cat="focus" aria-pressed="false">Focus <span>2</span></button>
-        <button type="button" class="cat-pill" data-cat="goals" aria-pressed="false">Goals <span>3</span></button>
-        <button type="button" class="cat-pill" data-cat="mind" aria-pressed="false">Mind <span>1</span></button>
-        <button type="button" class="cat-pill" data-cat="money" aria-pressed="false">Money <span>1</span></button>
-        <button type="button" class="cat-pill" data-cat="mornings" aria-pressed="false">Mornings <span>1</span></button>
-        <button type="button" class="cat-pill" data-cat="organize" aria-pressed="false">Organize <span>2</span></button>
-        <button type="button" class="cat-pill" data-cat="planning" aria-pressed="false">Planning <span>1</span></button>
-        <button type="button" class="cat-pill" data-cat="slow living" aria-pressed="false">Slow living <span>1</span></button>
-        <button type="button" class="cat-pill" data-cat="sundays" aria-pressed="false">Sundays <span>1</span></button>
-    </section>
+    <nav class="lj-tabs" aria-label="Journal sections"><a class="lj-tab is-active" href="/blog/" aria-current="page">All stories</a><a class="lj-tab" href="/blog/topic/clear-your-mind/">Clear your mind</a><a class="lj-tab" href="/blog/topic/plan-your-days/">Plan your days</a><a class="lj-tab" href="/blog/topic/slow-living/">Slow living</a><a class="lj-tab" href="/blog/topic/goals-and-dreams/">Goals &amp; dreams</a></nav>
 
-    <a class="featured" href="/blog/how-to-set-goals-2027/" data-cat="goals">
+    <a class="featured" href="/blog/how-to-set-goals-2027/">
       <div class="featured-media"><img class="featured-img" src="/blog/how-to-set-goals-2027/cover.webp" alt="A tablet showing a 2027 vision board and three goals, next to a notebook and a cup of tea" loading="lazy" width="1600" height="1200"></div>
       <div class="featured-body">
-        <span class="eyebrow">Latest · Goals</span>
+        <div class="lj-eyebrow">Latest · Goals &amp; dreams</div>
         <h2>How to Set Goals for 2027: The Art of Becoming in 7 Steps</h2>
         <p>Start with who you're becoming. 7 steps, a free life audit and three real goals, built.</p>
-        <span class="meta">18 December 2026 · 12 min read</span>
+        <div class="lj-meta">18 Dec 2026 · 12 min read</div>
       </div>
     </a>
 
+
+<section class="lj-season" aria-labelledby="lj-season-title">
+  <div class="lj-season-card">
+    <div class="lj-season-intro">
+      <div class="lj-eyebrow">The Christmas edit</div>
+      <h2 id="lj-season-title" class="lj-season-headline">A calm <em>December.</em></h2>
+      <p class="lj-season-line">Short reads for the busiest month of the year.</p>
+    </div>
+    <div class="lj-season-list">
+      <a class="lj-season-row" href="/blog/christmas-dinner-planning-checklist/">
+        <span class="lj-season-title">Christmas Dinner Planning Checklist: A Calm Countdown, From Shopping List to Table</span>
+        <span class="lj-season-time">8 min →</span>
+      </a>
+      <a class="lj-season-row" href="/blog/stay-organized-holidays/">
+        <span class="lj-season-title">How to Stay Organized During the Holidays</span>
+        <span class="lj-season-time">4 min →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
     <section class="posts" aria-label="Articles">
-      <a class="post-card" href="/blog/simple-bills-tracker/" data-cat="money">
+      <a class="post-card" href="/blog/simple-bills-tracker/">
         <img class="post-cover" src="/blog/images/simple-bills-tracker.webp" alt="Phone showing Lit's Finance view with income, bonus and this month's bills, held at a café table beside a coffee and euro coins" loading="lazy" width="1600" height="1200">
-        <span class="tag">Money</span>
+        <div class="lj-eyebrow">Goals &amp; dreams</div>
         <h2>A Simple Way to Track Monthly Bills (Income + Bills Only)</h2>
-        <span class="meta">17 December 2026</span>
+        <div class="lj-meta">17 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/one-place-life-organization/" data-cat="organize">
+      <a class="post-card" href="/blog/one-place-life-organization/">
         <img class="post-cover" src="/blog/images/one-place-life-organization.webp" alt="Laptop showing Lit's Today view on a marble desk at dusk, with a coffee, candle and city skyline view" loading="lazy" width="1600" height="1200">
-        <span class="tag">Organize</span>
+        <div class="lj-eyebrow">Clear your mind</div>
         <h2>How to Keep Your Whole Life in One Place (Without 8 Apps)</h2>
-        <span class="meta">16 December 2026</span>
+        <div class="lj-meta">16 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/christmas-dinner-planning-checklist/" data-cat="christmas">
+      <a class="post-card" href="/blog/christmas-dinner-planning-checklist/">
         <img class="post-cover" src="/blog/christmas-dinner-planning-checklist/hero.jpg" alt="Hands lighting a candle on a half-set Christmas dinner table in warm lamplight, with linen napkins and green branches down the middle" loading="lazy" width="1600" height="1200">
-        <span class="tag">Christmas</span>
+        <div class="lj-eyebrow">Plan your days</div>
         <h2>Christmas Dinner Planning Checklist: A Calm Countdown, From Shopping List to Table</h2>
-        <span class="meta">15 December 2026</span>
+        <div class="lj-meta">15 Dec 2026 · 8 min read</div>
       </a>
-      <a class="post-card" href="/blog/digital-vision-board/" data-cat="goals">
+      <a class="post-card" href="/blog/digital-vision-board/">
         <img class="post-cover" src="/blog/images/digital-vision-board.webp" alt="Tablet showing a Lit Vision board of Cotswolds countryside photos and travel links" loading="lazy" width="1600" height="1200">
-        <span class="tag">Goals</span>
+        <div class="lj-eyebrow">Goals &amp; dreams</div>
         <h2>How to Make a Digital Vision Board You'll Actually See</h2>
-        <span class="meta">15 December 2026</span>
+        <div class="lj-meta">15 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/vision-board-2027/" data-cat="goals">
+      <a class="post-card" href="/blog/vision-board-2027/">
         <img class="post-cover" src="/blog/images/vision-board-2027.webp" alt="Tablet showing a Lit Vision board for a countryside weekend, beside a warm lamp on a rainy evening" loading="lazy" width="1600" height="1200">
-        <span class="tag">Goals</span>
+        <div class="lj-eyebrow">Goals &amp; dreams</div>
         <h2>Vision Board 2027: Ideas, Words and How to Make One</h2>
-        <span class="meta">14 December 2026</span>
+        <div class="lj-meta">14 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/stay-organized-holidays/" data-cat="christmas">
+      <a class="post-card" href="/blog/stay-organized-holidays/">
         <img class="post-cover" src="/blog/images/stay-organized-holidays.webp" alt="Wrapping Christmas presents beside a handwritten list and a warm fire" loading="lazy" width="1600" height="1200">
-        <span class="tag">Christmas</span>
+        <div class="lj-eyebrow">Plan your days</div>
         <h2>How to Stay Organized During the Holidays</h2>
-        <span class="meta">12 December 2026</span>
+        <div class="lj-meta">12 Dec 2026 · 4 min read</div>
       </a>
       <div class="grid-cta" data-cta-block>
         <h2>Read it. <em>Then try it in Lit.</em></h2>
         <p>Empty your head, pick three, close the ring. Free, in your browser.</p>
         <a class="btn btn-grad" href="/app">Start for free <span aria-hidden="true">→</span></a>
       </div>
-      <a class="post-card" href="/blog/weekly-planning-routine/" data-cat="planning">
+      <a class="post-card" href="/blog/weekly-planning-routine/">
         <img class="post-cover" src="/blog/images/weekly-planning-routine.webp" alt="Laptop showing the Lit weekly view at a Paris café table" loading="lazy" width="1600" height="1200">
-        <span class="tag">Planning</span>
+        <div class="lj-eyebrow">Plan your days</div>
         <h2>How to Plan Your Week in 4 Calm Steps</h2>
-        <span class="meta">11 December 2026</span>
+        <div class="lj-meta">11 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/romanticize-your-life/" data-cat="slow living">
+      <a class="post-card" href="/blog/romanticize-your-life/">
         <img class="post-cover" src="/blog/images/romanticize-your-life.webp" alt="A woman pausing by a flower stall on a rainy city street" loading="lazy" width="1600" height="1200">
-        <span class="tag">Slow living</span>
+        <div class="lj-eyebrow">Slow living</div>
         <h2>How to Romanticize Your Life With Small Daily Rituals</h2>
-        <span class="meta">10 December 2026</span>
+        <div class="lj-meta">10 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/to-do-list-overwhelm/" data-cat="focus">
+      <a class="post-card" href="/blog/to-do-list-overwhelm/">
         <img class="post-cover" src="/blog/images/to-do-list-overwhelm.webp" alt="Tablet showing Lit's Today view and momentum ring beside a morning coffee" loading="lazy" width="1600" height="1200">
-        <span class="tag">Focus</span>
+        <div class="lj-eyebrow">Plan your days</div>
         <h2>Why Your To-Do List Never Ends (and How to Fix It)</h2>
-        <span class="meta">9 December 2026</span>
+        <div class="lj-meta">9 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/calm-morning-routine/" data-cat="mornings">
+      <a class="post-card" href="/blog/calm-morning-routine/">
         <img class="post-cover" src="/blog/images/calm-morning-routine.webp" alt="A calm kitchen counter with coffee, a croissant and fresh lemons in morning light" loading="lazy" width="1600" height="1200">
-        <span class="tag">Mornings</span>
+        <div class="lj-eyebrow">Plan your days</div>
         <h2>A Calm Morning Routine to Plan Your Day</h2>
-        <span class="meta">8 December 2026</span>
+        <div class="lj-meta">8 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/sunday-reset-routine/" data-cat="sundays">
+      <a class="post-card" href="/blog/sunday-reset-routine/">
         <img class="post-cover" src="/blog/images/sunday-reset-routine.webp" alt="A woman arranging fresh flowers in her kitchen on a slow Sunday morning" loading="lazy" width="1600" height="1200">
-        <span class="tag">Sundays</span>
+        <div class="lj-eyebrow">Slow living</div>
         <h2>A Realistic Sunday Reset Routine (+ Checklist)</h2>
-        <span class="meta">6 December 2026</span>
+        <div class="lj-meta">6 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/brain-dump/" data-cat="mind">
+      <a class="post-card" href="/blog/brain-dump/">
         <img class="post-cover" src="/blog/images/brain-dump.webp" alt="Hand holding a cappuccino beside a tablet showing Lit Vision boards" loading="lazy" width="1600" height="1200">
-        <span class="tag">Mind</span>
+        <div class="lj-eyebrow">Clear your mind</div>
         <h2>What Is a Brain Dump? How to Do One + 10 Prompts</h2>
-        <span class="meta">3 December 2026</span>
+        <div class="lj-meta">3 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/3-priority-rule/" data-cat="focus">
+      <a class="post-card" href="/blog/3-priority-rule/">
         <img class="post-cover" src="/blog/images/3-priority-rule.webp" alt="Phone showing Lit's three daily priorities, held up at an open-air grocery stall" loading="lazy" width="1600" height="1200">
-        <span class="tag">Focus</span>
+        <div class="lj-eyebrow">Plan your days</div>
         <h2>The 3-Priority Rule: How to Choose What Matters Each Day</h2>
-        <span class="meta">2 December 2026</span>
+        <div class="lj-meta">2 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/how-to-organize-your-life-brain-dump/" data-cat="organize">
+      <a class="post-card" href="/blog/how-to-organize-your-life-brain-dump/">
         <img class="post-cover" src="/blog/images/how-to-organize-your-life-brain-dump.webp" alt="Phone showing three daily priorities in Lit on a cosy sofa" loading="lazy" width="1600" height="1200">
-        <span class="tag">Organize</span>
+        <div class="lj-eyebrow">Clear your mind</div>
         <h2>How to Organize Your Life With a Brain Dump and 3 Daily Priorities</h2>
-        <span class="meta">1 December 2026</span>
+        <div class="lj-meta">1 Dec 2026 · 4 min read</div>
       </a>
-      <a class="post-card" href="/blog/brain-dump-before-bed/" data-cat="evenings">
+      <a class="post-card" href="/blog/brain-dump-before-bed/">
         <img class="post-cover" src="/blog/images/brain-dump-before-bed.webp" alt="A cosy bedroom at night, lit by a warm bedside lamp" loading="lazy" width="1600" height="1200">
-        <span class="tag">Evenings</span>
+        <div class="lj-eyebrow">Clear your mind</div>
         <h2>How to do a brain dump before bed (and actually fall asleep)</h2>
-        <span class="meta">24 November 2026</span>
+        <div class="lj-meta">24 Nov 2026 · 5 min read</div>
       </a>
     </section>
   </main>
@@ -201,23 +210,5 @@
       <p class="foot-copy">© 2026 Lit · Made in Dublin.</p>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var pills = Array.prototype.slice.call(document.querySelectorAll('.cat-pill'));
-      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
-      pills.forEach(function (p) {
-        p.addEventListener('click', function () {
-          pills.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
-          p.classList.add('active'); p.setAttribute('aria-pressed', 'true');
-          var cat = p.getAttribute('data-cat');
-          cards.forEach(function (c) {
-            if (c.hasAttribute('data-cta-block')) return;
-            c.hidden = cat !== 'all' && c.getAttribute('data-cat') !== cat;
-          });
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

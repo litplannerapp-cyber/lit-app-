@@ -1,0 +1,138 @@
+/* Lit Journal — editorial sections, seasonal collection, card meta.
+   Link this on /blog/, /blog/topic/*, every article page and the home page. */
+
+.lj-eyebrow {
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #A93C24;
+}
+.lj-eyebrow-link { text-decoration: none; display: inline-block; }
+.lj-eyebrow-link:hover { color: #2E2A26; }
+
+.lj-meta {
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6F665D;
+}
+
+/* Tab bar */
+.lj-tabs {
+  display: flex;
+  gap: 40px;
+  border-bottom: 1px solid rgba(46, 42, 38, 0.12);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.lj-tabs::-webkit-scrollbar { display: none; }
+.lj-tab {
+  flex: none;
+  padding: 0 0 18px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #6F665D;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .25s cubic-bezier(.2,.8,.2,1);
+}
+.lj-tab:hover { color: #2E2A26; }
+.lj-tab.is-active {
+  color: #2E2A26;
+  font-weight: 600;
+  border-bottom-color: #2E2A26;
+}
+
+/* Seasonal collection */
+.lj-season { margin-top: 96px; }
+.lj-season-card {
+  background: #FDFAF5;
+  border-radius: 36px;
+  padding: 48px 56px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(46,42,38,.03), 0 4px 12px rgba(46,42,38,.05);
+}
+.lj-season-intro { flex: 1 1 300px; }
+.lj-season-headline {
+  margin: 14px 0 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #2E2A26;
+}
+.lj-season-headline em { font-weight: 300; color: #A93C24; }
+.lj-season-line {
+  margin: 12px 0 0;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 25px;
+  color: #6F665D;
+}
+.lj-season-list { flex: 1.4 1 420px; display: flex; flex-direction: column; }
+.lj-season-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(46, 42, 38, 0.1);
+  text-decoration: none;
+  color: #2E2A26;
+}
+.lj-season-row:last-child { border-bottom: 0; }
+.lj-season-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.25;
+  transition: color .25s cubic-bezier(.2,.8,.2,1);
+}
+.lj-season-row:hover .lj-season-title { color: #A93C24; }
+.lj-season-time {
+  flex: none;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 13px;
+  color: #6F665D;
+}
+
+/* Topic page hero */
+.lj-topic-hero { padding: 80px 0 48px; }
+.lj-topic-title {
+  margin: 16px 0 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #2E2A26;
+}
+.lj-topic-line {
+  margin: 20px 0 0;
+  max-width: 30em;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 30px;
+  color: #6F665D;
+}
+
+@media (max-width: 640px) {
+  .lj-tabs { gap: 28px; }
+  .lj-season { margin-top: 64px; }
+  .lj-season-card { padding: 32px 24px; border-radius: 28px; }
+  .lj-season-headline { font-size: 32px; }
+  .lj-season-title { font-size: 19px; }
+  .lj-topic-hero { padding: 56px 0 32px; }
+  .lj-topic-title { font-size: 44px; }
+  .lj-topic-line { font-size: 17px; line-height: 27px; }
+}
