@@ -704,11 +704,31 @@ button.ib-send:hover{transform:translateY(-1px) rotate(-8deg)}
 .journal-card{display:block;text-decoration:none;color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .journal-card:hover{color:var(--ink);transform:translateY(-4px)}
 .journal-card-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:26px;background:#E8D8C8}
-.journal-card-img-fallback{display:grid;place-items:center;background:#E8D8C8}
 .journal-card .eyebrow{display:block;margin:16px 0 8px;font-size:11px}
 .journal-card .eyebrow::before{display:none}
 .journal-card h3{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;letter-spacing:-0.01em}
 .journal-card:hover h3{color:var(--coral-deep)}
+
+/* Typographic cover (no-photo fallback) for Journal cards on the homepage */
+.cover-type{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:6%}
+.cover-type-circle{position:absolute;border-radius:50%}
+.cover-type-circle--lg{width:77%;aspect-ratio:1;right:-30%;bottom:-30%}
+.cover-type-circle--sm{width:24%;aspect-ratio:1;left:12%;top:-12%}
+.cover-type-eyebrow{position:relative;z-index:1;font:700 12px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cover-type-title{position:relative;z-index:1;font:400 clamp(17px,2.4vw,32px)/1.18 'Fraunces',Georgia,serif;letter-spacing:-0.02em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cover-type-title em{font-style:italic;font-weight:300}
+.cover-type--dusk{background:#1A1412}
+.cover-type--dusk .cover-type-title{color:#FFF3EA}
+.cover-type--dusk .cover-type-eyebrow,.cover-type--dusk .cover-type-title em{color:#FF9C8F}
+.cover-type--dusk .cover-type-circle{background:rgba(255,107,94,0.16)}
+.cover-type--cream{background:#F6F1EA}
+.cover-type--cream .cover-type-title{color:#2E2A26}
+.cover-type--cream .cover-type-eyebrow,.cover-type--cream .cover-type-title em{color:#A93C24}
+.cover-type--cream .cover-type-circle{background:rgba(255,107,94,0.10)}
+.cover-type--coral{background:#FCE4DA}
+.cover-type--coral .cover-type-title{color:#2E2A26}
+.cover-type--coral .cover-type-eyebrow,.cover-type--coral .cover-type-title em{color:#A93C24}
+.cover-type--coral .cover-type-circle{background:rgba(255,179,92,0.22)}
 .pr-card{padding:26px 26px 24px;border-radius:28px}
 .pr-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(237,123,101,.14);color:#A93C24}
 .pr-card h3{margin:16px 0 0;font-size:25px;font-weight:400;line-height:1.15}
