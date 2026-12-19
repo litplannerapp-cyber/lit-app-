@@ -12,11 +12,12 @@
   <meta property="og:url" content="https://litplanner.app/blog/evening-routine-plan-tomorrow/">
   <meta property="og:site_name" content="Lit">
   <meta name="twitter:card" content="summary_large_image">
-  <!--COVER:START--><meta property="og:image" content="https://litplanner.app/blog/evening-routine-plan-tomorrow/cover.jpg"><!--COVER:END-->
+  <!--COVER:START--><meta property="og:image" content="https://litplanner.app/blog/evening-routine-plan-tomorrow/og.png"><!--COVER:END-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="stylesheet" href="/blog/journal-sections.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,26 +33,48 @@
   </script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><linearGradient id="logoGrad" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="85" y2="92"><stop offset="0" stop-color="#FFB35C"/><stop offset="0.55" stop-color="#FF6B5E"/><stop offset="1" stop-color="#F4508C"/></linearGradient></defs></svg>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="/"><span class="brand-ring"></span>Lit</a>
-      <nav class="nav">
-        <a class="hide-mobile" href="/">Home</a>
-        <a href="/blog/">Journal</a>
-        <a class="btn" href="/app">Open Lit</a>
+      <a class="brand" href="/"><svg viewBox="0 0 104 104" aria-hidden="true"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95" fill="none" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"/></svg>Lit</a>
+      <nav class="nav" id="nav-links">
+        <a href="/#top">Product</a>
+        <a href="/#evening">How it works</a>
+        <a href="/blog/" class="active" aria-current="page">Journal</a>
+        <a href="/#join">Pricing</a>
+        <a class="navlink-login" href="/app">Log in</a>
+        <a class="btn" href="/app">Start for free</a>
       </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
+  <script>
+    (function () {
+      var t = document.getElementById('nav-toggle'), n = document.getElementById('nav-links');
+      if (!t || !n) return;
+      t.addEventListener('click', function () {
+        var open = n.classList.toggle('open');
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
 
   <main>
     <article class="article">
       <a class="back" href="/blog/">← The Lit Journal</a>
-      <div class="eyebrow">Evenings</div>
+      <a class="lj-eyebrow lj-eyebrow-link" href="/blog/topic/clear-your-mind/">Clear your mind</a>
       <h1>An Evening Routine to Plan Tomorrow Tonight</h1>
       <p class="lede">The best mornings often start the night before. Ten minutes in the evening can take the decisions out of your morning and the worries out of your bed.</p>
       <p class="meta">19 December 2026 · 4 min read</p>
       <!--COVER:START-->
-      <figure class="article-cover"><img src="/blog/evening-routine-plan-tomorrow/cover.jpg" alt="A bedside table with a lamp glowing, a notebook and a cup of herbal tea at night." width="1600" height="1067"></figure>
+      <figure class="article-cover"><div class="article-cover-type cover-type cover-type--dusk" aria-hidden="true">
+        <span class="cover-type-circle cover-type-circle--lg"></span>
+        <span class="cover-type-circle cover-type-circle--sm"></span>
+        <span class="cover-type-eyebrow">LIT JOURNAL · EVENINGS</span>
+        <span class="cover-type-title">An Evening Routine to Plan Tomorrow Tonight</span>
+      </div></figure>
       <!--COVER:END-->
 
       <h2>Why plan tomorrow tonight?</h2>
@@ -106,10 +129,19 @@
   </main>
 
   <footer class="site-footer">
-    <a href="/">Home</a>
-    <a href="/blog/">Journal</a>
-    <a href="/app">Open Lit</a>
-    <p style="margin-top:14px">© 2026 Lit · Light your mind.</p>
+    <div class="inner">
+      <div class="foot-brand">
+        <span class="logo"><svg viewBox="0 0 104 104" aria-hidden="true"><path d="M 75.77,89.03 A 44,44 0 0 1 28.42,89.15 M 22.73,84.85 A 44,44 0 0 1 25.15,17.14 M 30.47,13.63 A 44,44 0 0 1 81.16,84.95" fill="none" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"/></svg>Lit</span>
+        <span class="foot-tag">Light your mind.</span>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/blog/">Journal</a>
+        <a href="/#join">Pricing</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <p class="foot-copy">© 2026 Lit · Made in Dublin.</p>
+    </div>
   </footer>
 </body>
 </html>
