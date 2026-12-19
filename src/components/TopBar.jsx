@@ -4,7 +4,7 @@ import { T } from "../theme";
    access is consistent across every tab, not just Today. */
 export function TopBar({ dark, toggleTheme, profile, openProfile }) {
   return (
-    <div style={{ position: "fixed", top: 26, right: 22, zIndex: 60, display: "flex", alignItems: "center", gap: 8 }}>
+    <div style={{ position: "fixed", top: "calc(26px + env(safe-area-inset-top))", right: 22, zIndex: 60, display: "flex", alignItems: "center", gap: 8 }}>
       <button onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
         style={{ width: 30, height: 30, borderRadius: 15, background: T.card, border: `1px solid ${T.stroke}`, boxShadow: T.shadowSm, display: "grid", placeItems: "center", cursor: "pointer", color: T.ink2 }}>
         {dark ? (

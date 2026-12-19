@@ -6,7 +6,14 @@ export function GlobalStyle() {
       @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap');
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       html { scroll-behavior: smooth; }
-      html, body { margin: 0; padding: 0; background: ${T.pageBg}; }
+      /* overscroll-behavior: none — no rubber-band bounce past the top/bottom
+         edge, so the WKWebView never reveals whatever sits behind it there;
+         touch-action: pan-x pan-y — blocks the pinch-zoom gesture itself
+         (the viewport meta's maximum-scale alone doesn't stop WKWebView from
+         still recognizing the gesture). Individual elements like dnd-kit's
+         draggables set their own more specific touch-action during a drag,
+         which still takes precedence locally. */
+      html, body { margin: 0; padding: 0; background: ${T.pageBg}; overscroll-behavior: none; touch-action: pan-x pan-y; }
       /* the app root sets its own color/font-family inline, which every
          normal child inherits — but a sheet rendered via createPortal(...,
          document.body) (every modal/sheet that needs to sit above the

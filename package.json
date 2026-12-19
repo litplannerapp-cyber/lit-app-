@@ -7,7 +7,8 @@
     "dev": "vite",
     "prebuild": "node scripts/build-journal.mjs",
     "build": "vite build",
-    "build:native": "vite build --config vite.native.config.js && cp dist-native/app/index.html dist-native/index.html && rm -rf dist-native/app",
+    "ios:build": "vite build --mode native && npx cap sync ios",
+    "ios:open": "npx cap open ios",
     "lint": "oxlint",
     "preview": "vite preview"
   },

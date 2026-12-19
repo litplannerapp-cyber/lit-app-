@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { createClient } from "@supabase/supabase-js";
 import { capacitorAuthStorage } from "./capacitorStorage";
 
@@ -20,11 +21,19 @@ if (new URL(url).pathname !== "/") {
    localStorage under the hood on web) instead of the browser Storage API
    directly, so the session survives the WebView's own storage being
    cleared. persistSession/autoRefreshToken were already the SDK defaults;
-   spelled out explicitly here now that a custom storage is in play. */
+   spelled out explicitly here now that a custom storage is in play.
+
+   detectSessionInUrl: the sign-in flow is email + a 6-digit code typed by
+   hand (SignInScreen), never a magic link, so there's never a session to
+   pick up from the URL — but on native, capacitor://localhost never
+   changes its URL at all, and leaving this on means every client build
+   parses location.href on load for nothing. Off there; left on for web,
+   where a magic-link-style URL is at least conceivable. */
 export const supabase = createClient(url, anonKey, {
   auth: {
     storage: capacitorAuthStorage,
     persistSession: true,
     autoRefreshToken: true,
+    detectSessionInUrl: !Capacitor.isNativePlatform(),
   },
 });
